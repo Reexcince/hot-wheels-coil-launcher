@@ -96,3 +96,11 @@ This is the story of how the design got to where it is, compiled from every chat
 - `wiring_guide.md` (doc 03) was turned into an **8-sheet printable wiring diagram**: overview, charger, cut-off, bank, coil stage, Nano + beams, star ground, pinouts + safety + bring-up. Reference designators were assigned (F1/F2, Q1–Q6, U1–U8, D1–D5, R1–R33, RV1, C1–C15).
 - Found that the **P-channel MOSFET (Q1) is not in the 3pdt transistor kit** (its MOSFETs are IRF540 and IRFZ44, both N-channel). On Nov 19 Q1 was briefly redrawn as a TIP127 PNP Darlington (which is in the kit); on Nov 20 it was reverted to the **IRF9540N**, which must be bought.
 - Other conflicts were logged rather than silently fixed (see doc 09).
+
+## Phase 7 – Documentation, tube redesign and build planning (Nov 20–23, 2026)
+
+- **Nov 20:** The GitHub repo and this documentation were created. The launch tube, spiral end and tube stand were redesigned in CAD (doc 06 §4a); nothing from that redesign is printed yet.
+- **Nov 21:** A daily scheduled task was created to update this repo each morning. The owner noted ideas for the car (3D-printed wheels, small polished metal rod such as a nail for axles, Nyoil lubricant); nothing was designed and nail diameter is not decided. Q1 and R12 were moved to the breadboard in the wiring diagram (doc 03).
+- **Nov 22:** The wiring diagram grew to 12 sheets (breadboard split, "no breadboard" list, perfboard plan and nets). The owner reported VIN is not beside the USB connector; the Nano header order was corrected on every affected sheet (doc 03). The perfboard was confirmed as 26 × 31 holes. Wooden base estimate (~1340 × 490 mm) and screw count (~36 × #6 self-tapping) were worked out (doc 06 §4b).
+- **Nov 23:** A sheet 13 back (solder-side) view and an interactive build checklist (85 wires, 42 parts, front/back toggle) were added; U6 was moved one hole toward the Nano.
+- **Nov 24:** The scheduled run on this date could not reach the repo (access not enabled for the session). The repo was updated manually in a chat instead; see [PROGRESS.md](PROGRESS.md).

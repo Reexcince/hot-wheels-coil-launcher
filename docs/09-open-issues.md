@@ -6,8 +6,8 @@ Status as of **Nov 20, 2026**.
 
 1. **P-channel MOSFET (Q1) not on hand.** The BOM assumed it came from the 3pdt kit, but that kit's only MOSFETs are N-channel (IRF540, IRFZ44). Buy an **IRF9540N** or any TO-220 P-FET ≥ 40 V with gate rating ≥ ±20 V. *History:* on Nov 19 Q1 was briefly redrawn as a **TIP127** PNP Darlington (which is in the kit), then reverted on Nov 20. If the TIP127 idea comes back: emitter to +30 V, collector to CHARGE_RAIL, same R12/R13 network (or 5.6 k base / 10 k base-emitter for ~5 mA drive), ~1–1.5 V drop, ~1 W (use a spare heatsink), and the maximum bank voltage drops from ~26 V to ~24.5 V.
 2. **Car vs tube bore.** A 32 mm-wide car may not sit flat in the round 40 mm bore. Plan: owner prints a narrower car (~24–26 mm wide, ≤ 20–22 mm tall). Alternative: a ~34 mm flat-floored bore, which changes the coil diameter and needs a new simulation.
-3. **Tube ↔ spiral latch.** `spiral_18` has no latch socket for tube_A; it's being reprinted with one. tube_A ↔ tube_B also isn't latched yet. Tube redesign (with space left for coils, spacing not fixed) was in progress.
-4. **Tube and coil stand** not designed.
+3. **Tube ↔ spiral latch.** Redesigned in CAD on Nov 20 (doc 06 §4a): `spiral_18` reprint with latch sockets, tube_A latched to it, tube_B snap collar over tube_A. **Not printed or tested yet.** Coil spacing along the barrel is still not fixed.
+4. **Coil stand** not designed (the tube saddle and strap exist in CAD; see doc 06 §4a).
 5. **Firmware** not written (spec in doc 07).
 
 ## B. Instructor sign-off
@@ -21,7 +21,8 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 3. **Supply voltage:** "30 V" in the guide/BOM, "about 28 V" in the design summary. The 30 V figure is the current design; 28 V was the earlier plan.
 4. **Max stored energy:** the safety note says 13.5 J (24 V). The maximum 27.5 V set point would store ~17.8 J (½ × 0.047 × 27.5²), though the charger can only reach ~26 V (~15.9 J) from 30 V. The diagram note rounded this to "about 16 J".
 5. **20 A fuse in a 5×20 mm holder:** check the holder's current rating.
-6. **Spreadsheets** (`_mcu_v2`, Amazon order) are out of date relative to the 4-coil design.
+6. **Nano header order:** earlier diagram sheets drew the right-hand header column backwards (VIN at the USB end). Corrected Nov 22 (doc 03); verify against the labels on the owner's actual Nano.
+7. **Spreadsheets** (`_mcu_v2`, Amazon order) are out of date relative to the 4-coil design.
 
 ## D. Unverified assumptions
 
@@ -37,11 +38,13 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 | Support positions on the board | CAD choice | Dry-fit on the real board |
 | Receiver polarity | LOW = unbroken | Test sketch |
 | H2D bed / plate sizes | From memory | Slicer |
+| Perfboard layout (U6 moved Nov 22–23) | Script-checked for hole collisions only | Continuity check of every net before power |
+| Board size ~1340 × 490 mm | CAD extents + 25 mm | Dry-fit on the real board |
 
 ## E. Suggested next steps
 
-1. Order the IRF9540N (and PVC, screws).
-2. Finish the tube_A/tube_B and `spiral_18` redesign; design the tube/coil stand.
+1. Order the IRF9540N (and PVC, about 36 #6 self-tapping screws, and a wooden base about 1340 × 490 mm).
+2. Print tube_A + tube_B (joint test), then `spiral_18` + tube_A (latch test); decide coil positions; design the coil stand.
 3. Print the narrower car, check it in the tube and on the spiral.
 4. Print one snap-latch pair and one PVC foot; then plates 6–8.
 5. Wind and test coil 1 alone (resistance, single-pulse test).

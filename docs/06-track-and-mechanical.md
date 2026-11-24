@@ -43,7 +43,8 @@ A 90° quarter-turn at R = 120 mm, 8° slope, 46 mm wide, 12 mm walls: about 146
 |---|---|
 | **Printed** | Plates 2–4 (feeder, spiral, U-turn, tube_A) and `tray_wide_half` |
 | Not printed | `spiral_02`, `tray_neck_half`, `tube_B` (on new plates 6–8), support pieces |
-| Being redesigned | tube_A / tube_B (latches, coil space), `spiral_18` reprint, tube/coil stand |
+| Redesigned in CAD, not printed | tube_A / tube_B (snap collar), `spiral_18` reprint with latch sockets, tube saddle + strap (see §4a; plates 6 and 9) |
+| Not designed | Coil stand, coil positions along the barrel |
 
 Print notes: running surface face-down on a smooth bed at 0.2 mm layers; no supports on the running surface; at least 3 walls.
 
@@ -77,7 +78,31 @@ Total ≈ 2.9 m (buy two 10 ft sticks). Lengths are from the bottom of the foot 
 - Checked in CAD: zero overlap with every track piece, tube piece and other stack. Not checked: crush-rib fit, screw hold in PVC, sag between supports (hand estimate small; latch joint play is the bigger unknown).
 - Printing: plates 6–8 hold the 3 unprinted track parts plus 17 support pieces (7 feet, 1 foot+cap, 9 caps). Caps lie on their side, feet upright, foot+cap upright with supports under its arm. PETG, ~4 walls, 15–20 % infill. ~1.2 L solid, ~0.7–0.9 kg filament (guess).
 - **Board footprint** about 1340 × 490 mm (CAD extents + 25 mm margin; guess).
-- **Tube and coil stand: not designed yet.**
+- **Tube stand:** now designed, see §4a. **Coil stand:** not designed yet.
+
+### 4a. Launch tube, spiral end and tube stand redesign (Nov 20, 2026; CAD only, not printed)
+
+Replaces the old butt-jointed tube_A / tube_B and the old `spiral_18`. Source: project note `tube_redesign_note.md`. Plates: plate 6 (changed) and plate 9 (new); plates 7 and 8 (PVC supports) unchanged.
+
+**Why:** nothing held the tube (two plain butt joints, no latch, no stand), and `spiral_18` had no female latch at its low end because no piece was designed to latch onto it. The tube bore is unchanged (44 mm OD, 40 mm ID, round); the owner will print a car that fits it (rough check: about 24–26 mm wide, 20–22 mm tall, untested).
+
+| Part | What it is |
+|---|---|
+| `spiral_18` (reprint) | Same as before, plus the track's female latch pockets at its low end |
+| `tube_A` | 30 mm U-channel stub (track cross-section) with the track's male latch, then the round tube. Muzzle position is unchanged: the stub replaces the first 30 mm of the old 60 mm straight |
+| `tube_B` | Collar sleeve (OD 52, bore 44.4, 28 mm long, swept along the tube's 110 mm radius arc) over the end of tube_A. Two snap tongues (2.4 mm thick, ~20 mm long, 10 mm wide, 0.9 mm inward bumps) drop into two 1 mm pockets in tube_A's outer wall. Tongue strain ~1 % (guess) |
+| `tube_saddle` + `tube_strap` | Printed clamp around tube_B 18–42 mm past the joint (the tube is only ~20 mm above the board there, so no PVC pipe). Strap held by two #6 self-tapping screws into 3.0 mm pilot holes; the saddle base has four board-screw holes |
+
+- No muzzle stand. Hand estimate: the tube itself is stiff; the main wobble source is play in the tube_A / tube_B joint (~0.4°, a guess, about 1–3 mm at the muzzle). Add a clamp later if it wobbles.
+- The 176 mm straight barrel is bare, so coils can go anywhere on it (**coil positions not decided yet**).
+- **Plate 6:** `tray_neck_half`, `sp0_cap2`, `sp1_cap1`, `tube_A`, `tube_B`, `tube_saddle`, `tube_strap` (tallest: tube_B, ~282 mm). **Plate 9:** `spiral_02`, `spiral_18`, `sp2_cap1`.
+- Checked in CAD: zero overlap between the new parts, the other track pieces and each other (the `sp0` clip touches `spiral_18` by design, ~0.1 mm; the saddle is ~5 mm from the `sp3` foot). **Not tested:** snap force, tongue flex life, saddle strap grip, car fit.
+- Printing: tubes print upright, leaning ~28°, so expect small supports at the collar end; the tongues and latch arms flex across layers in that orientation (weaker). First prints: tube_A and tube_B together to test the joint, then `spiral_18` with tube_A to test the latch.
+
+### 4b. Board and screws (Nov 22, 2026)
+
+- **Wooden base:** about **1340 × 490 mm** (53 × 19.3 in), from CAD extents of the track, supports and tube plus 25 mm margin on every side. An estimate, not checked against the real layout. A 4 × 2 ft sheet is too short; plan on about 5 ft × 20 in. It does not include space for electronics, coils or the capacitor bank.
+- **Screws:** #6 × ½ in pan-head self-tapping for the PVC feet and caps (about 34) plus 2 for the tube strap, about **36 total**; buy a few spares. Board screws for the feet and saddle are the owner's choice (the holes are #6 clearance, 4.2 mm, counterbored).
 
 ## 5. Coil-winding jig ("spool with detachable drill adapter")
 

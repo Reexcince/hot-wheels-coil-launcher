@@ -6,7 +6,7 @@ A toy car with neodymium magnets rolls down a 3D-printed spiral track. At the bo
 
 The required op amp / linear IC content is the **capacitor-bank charge controller**: an LM393 comparator with hysteresis and a TL431 2.5 V reference turns the LM317 constant-current chargers off when the bank reaches an adjustable set point. The bank voltage sets how hard the car is thrown, so this analog loop is what makes the car land on the tray.
 
-> **Status (Nov 20, 2026):** Design is complete on paper and in CAD. Most of the track has been printed. Electronics are not built yet, firmware is not written yet, and no coil has been wound or tested. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
+> **Status (Nov 24, 2026):** Design is complete on paper and in CAD. Most of the track has been printed; the redesigned tube, `spiral_18` reprint, tube saddle, PVC supports and `spiral_02` / `tray_neck_half` are in CAD only (plates 6–9, not printed). Electronics are not built yet (the wiring diagram now includes a breadboard split and a perfboard plan), firmware is not written yet, and no coil has been wound or tested. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
 
 ---
 
@@ -44,6 +44,7 @@ Gravity does most of the work: the car starts about 450 mm above the bottom of t
 | [docs/07-firmware.md](docs/07-firmware.md) | Control logic specification for the Nano (firmware not written yet) |
 | [docs/08-bring-up-testing-and-safety.md](docs/08-bring-up-testing-and-safety.md) | Step-by-step bring-up, bench measurements that calibrate the model, and safety |
 | [docs/09-open-issues.md](docs/09-open-issues.md) | Open issues, unverified assumptions, known conflicts between documents, and next steps |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | Dated progress log: what changed each day, what is built, open issues, next steps |
 | [docs/10-glossary.md](docs/10-glossary.md) | Terms and abbreviations for readers new to the project |
 
 ## Key numbers (all estimates unless marked)
@@ -76,4 +77,4 @@ The bank stores about **13.5 J at 24 V** (up to ~16 J at the maximum 27.5 V set 
 
 ## Credits
 
-Designed by the project owner with design, calculation and CAD assistance from Claude (Anthropic) across a series of chats from Nov 4 to Nov 20, 2026. This documentation was compiled from those chats and the project notes.
+Designed by the project owner with design, calculation and CAD assistance from Claude (Anthropic) across a series of chats from Nov 4 to Nov 23, 2026. This documentation was compiled from those chats and the project notes.

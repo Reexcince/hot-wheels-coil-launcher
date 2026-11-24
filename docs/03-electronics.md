@@ -174,6 +174,32 @@ Power: LM2596 IN from +30 V (after fuse) and ground. **Set its output to 7.0 V w
 - Run beam wires away from the 16 AWG coil wiring, and twist each signal wire with a ground wire.
 - A0 divider: at 27.5 V the pin sees 2.5 V, so it never exceeds 5 V across the full range.
 
+### Nano header order (corrected Nov 22, 2026)
+
+The owner reported that VIN is **not** next to the USB connector. With the USB connector at the top:
+- Left column, top to bottom: D1/TX, D0/RX, RST, GND, D2 … D12.
+- Right column, top to bottom: D13, 3V3, AREF, A0, A1 … A7, 5V, RST, GND, **VIN** (VIN is at the far end, away from USB).
+
+Earlier wiring sheets drew this column backwards (VIN at the USB end, A7 … A0). That was fixed on sheets 6, 8, 11 and 12 and in the KiCad zip. Pin-to-net connections are unchanged. Check the labels printed on your actual Nano before soldering.
+
+### Build split: breadboard vs. no breadboard (diagram sheets 9–10)
+
+- **Breadboard (low current):** LM2596 module (set to 7.0 V first), Nano on female headers, LM393, TL431, TIP122, R5–R13, RV1, C11/C12, Q1 + R12 (moved to the breadboard Nov 21 at the owner's request: 0.6 A is within a breadboard contact's ~1 A rating, and F1 and the supply limit at 1 A; use firm contacts and short wires, solder Q1 in the final build), the A0 divider, C13/C14, IR modules with their pull-ups.
+- **Never on a breadboard:** 30 V supply, F1, the LM317 stages on heatsinks, D1, the capacitor bank and bleeder, F2 (20 A), the coil stages, and the star ground at the BANK− terminal. Use 16 AWG for the thick lines.
+- Bench test idea: feed the BANK+ sense wire from a bench supply to set the trip point with RV1 before any bank exists.
+
+### Perfboard plan (diagram sheets 11–13, Nov 22–23, 2026)
+
+- The owner's 7 × 9 cm board is **26 × 31 holes** (confirmed Nov 22; the first draft wrongly assumed 35 × 27 and was recompacted). Screw terminals are 5.08 mm (2 holes apart).
+- **On the board:** U5 LM393 (socket), U6 TL431, Q1 P-FET + R12, Q2 TIP122, R5–R13, RV1, C11/C12, the A0 divider R32/R33/C15, the Nano U8 on two 15-pin female headers, C13/C14, beam pull-ups R27–R31, IR receiver/emitter headers, GATE1–4 header, terminals TB1–TB4.
+- **Off the board:** the LM2596 module (IN+ from TB1, IN− to star ground, OUT+ to TB4 at 7.0 V, OUT− not wired).
+- **Two ground nets stay separate on the board:** LOGIC_GND (TB3) and NANO_GND (TB4), each by its own wire to the star ground at BANK−. BANK+ sense enters at TB2-2 and feeds both R10 (cut-off divider) and R32 (A0 divider).
+- Jumpers are solder-side point-to-point. The layout was checked by script for hole collisions and net conflicts (none), but routing lines are schematic: verify each net with continuity before power (list on sheet 12). The A0 jumper is a long run; use insulated wire.
+- Sheet 13 is a back (solder-side) view, mirrored left to right. An interactive build checklist (85 wires, 42 parts, with a front/back toggle) was published as a separate page.
+- **Nov 22–23:** U6 was moved one hole toward the Nano (pins now at holes (22,9), (23,9), (24,9)); sheets 11 and 13, the PDF and the checklist were regenerated. The nets were not re-traced after this move, so re-check wires near U6.
+- Generator code (`perf_layout.py` etc.) lives in the chat workspace and is not stored in the project.
+- An EasyEDA/KiCad 5.1 zip (net-label schematic, no footprints) and `netlist.csv` were sent in the chat; import untested.
+
 ## 8. Beam placement
 
 - Put one beam just upstream of each coil (in the gap between coils), drilled straight across the tube at the height of the car body.
