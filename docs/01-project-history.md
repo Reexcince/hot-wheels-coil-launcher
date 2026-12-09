@@ -48,7 +48,7 @@ This is the story of how the design got to where it is, compiled from every chat
 - **First-principles force estimate:** ~0.4 N on one 8 mm magnet with 26 AWG, ~1 N with 22 AWG → only ~5–10 mJ added per stage, against ~22 mJ minimum and ~70 mJ wanted. **One coil probably isn't enough.** Levers in order: more coil stages, stacked magnets, 22 AWG wire, coil closer to the magnet.
 
 ### Chat: "Project chat search" (track)
-- The real car measured **1.25 in wide × 0.75 in tall (31.8 × 19.1 mm)**, smaller than the assumed 34 × 26 mm. Suggested a narrower rail and smaller tube.
+- The owner measured the real car, which was smaller than the assumed 34 × 26 mm. Suggested a narrower rail and smaller tube.
 - Speed at the coil from a 0.22 m drop with 25 % loss: ~1.8 m/s, ~47 mJ of kinetic energy, so a coil adding 5–8 mJ is only a 10–17 % top-up.
 
 ### Chat: "Hot Wheels"
@@ -69,7 +69,7 @@ This is the story of how the design got to where it is, compiled from every chat
 - Discussion of replacing glue with screws: screws for everything structural; keep glue or tape for the car's magnets and the landing-tray felt.
 
 ### Chat: "Spiral drop for 3D print test"
-- A **90° test section** of the spiral to check the car rolls and holds the curve. After the owner gave the car size (32 × 80 × 15 mm), it became 46 mm wide inside, 12 mm walls, R = 120 mm, 8° slope; delivered as STL, STEP for SolidWorks, a print-oriented 3MF, and the build123d Python script that generates it.
+- A **90° test section** of the spiral to check the car rolls and holds the curve. After the owner gave the car size, it became 46 mm wide inside, 12 mm walls, R = 120 mm, 8° slope; delivered as STL, STEP for SolidWorks, a print-oriented 3MF, and the build123d Python script that generates it.
 
 ### Chat: "Spiral drop track design" (longest chat, still active)
 - Started from the corrected charger numbers (see below).
@@ -78,7 +78,7 @@ This is the story of how the design got to where it is, compiled from every chat
 - **Landing window analysis** that accounted for the car's length (old point-mass figures were wrong).
 - Supports went through three designs: printed columns/posts (no base, flimsy, bar could slide off; owner's 2-wall 5 %-infill prints split between layers) → stacked-segment "v4" system → final **½ in Schedule 40 PVC pipe with printed feet and clip caps**.
 - A bug was fixed in `tray_neck_half` (its straight start sloped the wrong way).
-- Most recent: tube_A has no latch to the bottom spiral piece (`spiral_18`), so `spiral_18` will be reprinted with latch sockets; a round 40 mm bore may not fit a 32 mm-wide car flat, so the owner plans to 3D print a narrower car (~24–26 mm wide, C7 Corvette style) and keep the coil design. Tube, `spiral_18` reprint and supports were being redrawn and added to plates.
+- Most recent: tube_A has no latch to the bottom spiral piece (`spiral_18`), so `spiral_18` will be reprinted with latch sockets; the owner later confirmed the car is a Hot Wheels that cannot be changed (dimensions in doc 06 §1). Tube, `spiral_18` reprint and supports were being redrawn and added to plates.
 
 ## Phase 6 – Power electronics detail
 

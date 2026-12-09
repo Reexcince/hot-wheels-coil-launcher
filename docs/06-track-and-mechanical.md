@@ -8,10 +8,9 @@ Printer: **Bambu Lab H2D**, 0.4 mm nozzle (plates laid out for the 260 × 280 mm
 
 ## 1. The car
 
-- Measured: **32 mm wide, 80 mm long, 15 mm tall**, about **40 g** with magnets (bare car ~27 g). (An earlier measurement of a different car was 31.8 × 19.1 mm.)
+- The car is a **Hot Wheels car** and cannot be changed. Dimensions (owner, confirmed Dec 9): **78.7 mm long × 29.4 mm wide × 15.5 mm tall** (overall length later given as 83 mm); wheels 30 mm outside to outside, frame 28 mm, wheel width 6 mm; axle to axle 55 mm, rear axle to back 10 mm, front axle to front 18 mm; ground clearance 4 mm at the front bumper edges (the centre is higher), 2 mm in the middle, 3 mm at the rear. These match the scanned toy-car STL below. Mass: about **40 g** with magnets (bare car ~27 g), from an earlier weighing, not re-weighed.
 - Magnets: 3 stacked N52 discs, 8 × 5 mm, mounted low with poles along the direction of travel, on the side nearest the tube wall. Glue or tape them on (screws aren't practical on a die-cast car).
-- **Planned change:** the round 40 mm tube bore may not let a 32 mm-wide car sit flat (its lower corners would ride up the curved wall). The owner plans to **3D print a narrower car** (C7 Corvette-style body scaled to ~24–26 mm wide, ≤ 20–22 mm tall, 60–80 mm long) so the coil design and 40 mm bore can stay. A C7 scaled to ~24 mm wide is roughly 58 × 24 × 16 mm.
-- **Nov 24-25 update (owner):** the car is a Hot Wheels car and **cannot be changed**, so the narrower-printed-car plan above is dropped unless the owner says otherwise (see doc 09 §C.10). Owner's figures: 78.7 L × 29.4 W × 15.5 H mm (overall length later given as 83 mm); wheels 30 mm outside to outside, frame 28 mm, wheel width 6 mm; axle to axle 55 mm, rear axle to back 10 mm, front axle to front 18 mm; ground clearance 4 mm at the front bumper edges (the centre is higher), 2 mm in the middle, 3 mm at the rear. The owner printed the v2 round tube (OD 44, ID 40) and reports it "works super well", so the round bore stays. These dimensions match the scanned toy-car STL below.
+- The owner printed the v2 round tube (OD 44, ID 40) and reports it "works super well", so the round bore stays. Whether the car sits and rolls well through the new transition (§4e) is untested.
 - A separate chat repaired a phone 3D scan of a Red Bull F1 toy car into a watertight 78.7 × 29.4 × 15.5 mm STL for SolidWorks.
 
 ## 2. Track geometry (track_v3)
@@ -85,7 +84,7 @@ Total ≈ 2.9 m (buy two 10 ft sticks). Lengths are from the bottom of the foot 
 
 Replaces the old butt-jointed tube_A / tube_B and the old `spiral_18`. Source: project note `tube_redesign_note.md`. Plates: plate 6 (changed) and plate 9 (new); plates 7 and 8 (PVC supports) unchanged.
 
-**Why:** nothing held the tube (two plain butt joints, no latch, no stand), and `spiral_18` had no female latch at its low end because no piece was designed to latch onto it. The tube bore is unchanged (44 mm OD, 40 mm ID, round); the owner will print a car that fits it (rough check: about 24–26 mm wide, 20–22 mm tall, untested).
+**Why:** nothing held the tube (two plain butt joints, no latch, no stand), and `spiral_18` had no female latch at its low end because no piece was designed to latch onto it. The tube bore is unchanged (44 mm OD, 40 mm ID, round); the car is the Hot Wheels car in §1.
 
 | Part | What it is |
 |---|---|
@@ -115,7 +114,7 @@ Plate 6 was printed Nov 21 and showed three problems with the §4a tube design:
 2. The `tube_A` track-end male latch arms **broke off when the supports were removed**. Plan: make them stronger, change the print orientation, and use a support gap of 0.3 mm or more.
 3. The change from U-channel to round tube is **abrupt**. Plan: add a 60–80 mm taper so the car does not hit the edges.
 
-Decisions so far: tube stays round, 44 mm OD / 40 mm ID. The owner is modelling a C7 Corvette car to fit. Rejected joints: printed M3 thread screws and a bayonet ring. Joint options still open: hose-clamp V-band flange, four printed M6 bolts and nuts (flange about 76 mm OD), coarse union nut, heat-set M3 inserts; alignment lip about 2 mm with a 0.2 mm gap. `spiral_18` (plate 9) is on hold until the latch arms are final; `spiral_02` and `sp2_cap1` are cleared to print. The tube saddle and strap move about 15 mm if the flange grows. Printing: Bambu H2D, PETG, 4 walls, 7 % infill, no glue, about 30 disassemblies, minimal supports.
+Decisions so far: tube stays round, 44 mm OD / 40 mm ID. Rejected joints: printed M3 thread screws and a bayonet ring. Joint options still open: hose-clamp V-band flange, four printed M6 bolts and nuts (flange about 76 mm OD), coarse union nut, heat-set M3 inserts; alignment lip about 2 mm with a 0.2 mm gap. `spiral_18` (plate 9) is on hold until the latch arms are final; `spiral_02` and `sp2_cap1` are cleared to print. The tube saddle and strap move about 15 mm if the flange grows. Printing: Bambu H2D, PETG, 4 walls, 7 % infill, no glue, about 30 disassemblies, minimal supports.
 
 Print status caveat: the Nov 24 doc 06 and progress log list the old `tube_A` as printed and superseded; the tube handoff implies plate 6 was printed as a whole. The project notes do not say which plate 6 parts were printed, so check the printed parts against the plate list.
 

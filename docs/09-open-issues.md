@@ -5,7 +5,7 @@ Status as of **Nov 20, 2026**, with items marked *Dec 9* added from the Nov 24 �
 ## A. Blocking issues
 
 1. **P-channel MOSFET (Q1) not on hand.** The BOM assumed it came from the 3pdt kit, but that kit's only MOSFETs are N-channel (IRF540, IRFZ44). Buy an **IRF9540N** or any TO-220 P-FET ≥ 40 V with gate rating ≥ ±20 V. *History:* on Nov 19 Q1 was briefly redrawn as a **TIP127** PNP Darlington (which is in the kit), then reverted on Nov 20. If the TIP127 idea comes back: emitter to +30 V, collector to CHARGE_RAIL, same R12/R13 network (or 5.6 k base / 10 k base-emitter for ~5 mA drive), ~1–1.5 V drop, ~1 W (use a spare heatsink), and the maximum bank voltage drops from ~26 V to ~24.5 V.
-2. **Car vs tube bore.** *Dec 9 update:* the owner said (Nov 25) the car is a Hot Wheels and cannot be changed, and that the printed v2 round tube works well. The narrower-printed-car plan is dropped unless the owner says otherwise (conflict C.10). Car data are in doc 06 §1. Earlier plan: a narrower car (~24-26 mm wide); alternative a ~34 mm flat-floored bore (would change the coil diameter and needs a new simulation).
+2. **Car vs tube bore.** *Dec 9:* the car is the Hot Wheels car (dimensions in doc 06 §1, confirmed by the owner) and cannot be changed; the printed v2 round tube works well per the owner. Not tested: the car in the new transition and tube joint. The simulator landing window was computed with a slightly different car box and has not been re-run (doc 05).
 3. **Tube joint, latch and transition.** *Dec 9 update:* redesigned in CAD on Nov 24-25 (doc 06 §4e): six-screw M3 flange joint, latch arms moved onto `spiral_18`, 70 mm transition. **Not printed and untested.** Open: print `spiral_18` plus the tube_A stub as a fit test (arm clearance is only 0.23 mm in CAD); board clearance at the joint (board top z not known, doc 06 §4e); roof feather edge at s = 92-97 mm; tube_A lip-down overhang; update plates 6 and 9, the saddle and strap after the owner approves. Coil spacing along the barrel is still not fixed. History: after plate 6 was printed (Nov 21) the old snap-tongue joint was loose, the old latch arms broke during support removal and the U-channel to round change was abrupt (doc 06 §4c).
 4. **Coil stand** not designed (the tube saddle and strap exist in CAD; see doc 06 §4a).
 5. **Firmware** not written (spec in doc 07).
@@ -30,7 +30,7 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 7. **Spreadsheets** (`_mcu_v2`, Amazon order) are out of date relative to the 4-coil design.
 8. **Winder lead screw** (*Dec 9*): `coil_winder_bom.md` (marked updated Dec 2) lists a Tr8x2 (2 mm lead) under "Still to buy", while the build packet and sketch use the 8 mm lead T8, listed as ordered. Resolved in the repo Dec 9 evening: the owner said in chat (Dec 2) that the 8 mm lead was the one bought. The project BOM file still needs fixing.
 9. **Traverse driver module** (*Dec 9 evening*): the module that failed in the traverse position needs retesting in the spindle position or replacing; the owner's deadline for the winder was Thursday Dec 10 and the fallback is hand-guiding the wire while the spindle turns (doc 11).
-10. **Narrower car vs Hot Wheels car** (*Dec 9*): docs 06 §1 and the Nov 24 handoff say the owner would print a narrower C7 Corvette-style car; in the Nov 24-25 chat the owner said the car is a Hot Wheels and cannot be changed. Not resolved: confirm which car is used.
+10. **Car dimensions** (*Dec 9*): resolved. The owner confirmed the Hot Wheels car dimensions in doc 06 §1 are correct and removed the older figures and the narrower-printed-car plan from the repo.
 11. **Board top height at the tube joint** (*Dec 9*): the design summary says z = -37 mm (about 8 mm under the new flange); doc 06 §4a says the tube is about 20 mm above the board near the saddle. Measure the board top at the joint.
 12. **Capacitor count** (*Dec 9 (chat)*): the design uses 10 × 4700 µF; the owner has 20. All numbers in these docs are for 10. Arithmetic for 20 and the staged-charging hazard are in doc 03 §3; the simulator has not been re-run.
 
@@ -58,7 +58,7 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 
 1. Order the IRF9540N (and PVC, about 36 #6 self-tapping screws, and a wooden base about 1340 × 490 mm).
 2. Print tube_A + tube_B (joint test), then `spiral_18` + tube_A (latch test); decide coil positions; design the coil stand.
-3. Print the narrower car, check it in the tube and on the spiral.
+3. Check the Hot Wheels car in the tube and on the spiral.
 4. Print one snap-latch pair and one PVC foot; then plates 6–8.
 5. Wind and test coil 1 alone (resistance, single-pulse test).
 6. Build the charger + comparator and run bring-up steps 1–2.

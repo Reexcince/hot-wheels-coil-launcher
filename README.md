@@ -54,7 +54,7 @@ Gravity does most of the work: the car starts about 450 mm above the bottom of t
 
 | Item | Value |
 |---|---|
-| Car | Hot Wheels car, 29.4 W × 15.5 H × 78.7-83 L mm per the owner (earlier measurement 32 × 80 × 15 mm), ~40 g with 3 stacked N52 8 × 5 mm disc magnets; cannot be changed (doc 09 §C.10) |
+| Car | Hot Wheels car, 78.7-83 L × 29.4 W × 15.5 H mm (owner; details in doc 06 §1), ~40 g with 3 stacked N52 8 × 5 mm disc magnets; cannot be changed |
 | Target | Landing tray front edge 305 mm across, 305 mm up from muzzle |
 | Muzzle speed needed | 2.90–3.02 m/s to land on the pad; aim ≈ 2.95 m/s (window only ±2%) |
 | Launch tube | 65° incline, 176 mm straight, 44 mm OD / 40 mm ID |

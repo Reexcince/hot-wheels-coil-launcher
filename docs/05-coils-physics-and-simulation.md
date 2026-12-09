@@ -10,7 +10,7 @@ Throw a ~40 g car (with magnets) so that it lands on a pad whose open front edge
 
 ## 2. Landing window (from `track_v3_latched_parts.step`)
 
-- Car modelled as a 32 × 80 × 15 mm box, 40 g, flying without rotating and tilted 65° like the barrel, so its **rear wheels** must clear the pad's front edge (the earlier point-mass model ignored the car's length).
+- Car modelled as a box of about 40 g (computed before the car dimensions in doc 06 §1 were confirmed; **not re-run** with the 78.7 × 29.4 × 15.5 mm car), flying without rotating and tilted 65° like the barrel, so its **rear wheels** must clear the pad's front edge (the earlier point-mass model ignored the car's length).
 - Pad floor slopes down 5°; the pad ends 480 mm out; the chute narrows to 46 mm by about 625 mm out.
 
 | Muzzle speed | Result |

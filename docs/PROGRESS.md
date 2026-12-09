@@ -35,7 +35,7 @@ Not compared in this entry: README key numbers still match `coil_launcher_design
 
 ### Changed since the earlier Dec 9 entries
 - **Tube v3 designed in CAD** ([doc 06 §4e](06-track-and-mechanical.md), [`cad/tube-v3/`](../cad/tube-v3/)): flat-flange joint with six M3×16 screws and stainless nuts, 70 mm U-channel to round transition, latch arms moved onto `spiral_18` (option B). tube_A, tube_B and the reworked `spiral_18` are single valid solids; STEP and 3MF files made Nov 25. **Not printed, not tested.** Plates 6 and 9 not updated (owner's rule: wait for approval).
-- **Car:** the owner said it is a Hot Wheels that cannot be changed (78.7 / 83 L × 29.4 W × 15.5 H mm; wheels 30 mm outside, 6 mm wide; axles 55 mm apart) and that the printed v2 round tube "works super well". Tube OD 44 / ID 40 unchanged. The narrower-car plan is dropped unless the owner says otherwise (doc 09 §C.10).
+- **Car:** the owner said it is a Hot Wheels that cannot be changed (78.7 / 83 L × 29.4 W × 15.5 H mm; wheels 30 mm outside, 6 mm wide; axles 55 mm apart) and that the printed v2 round tube "works super well". Tube OD 44 / ID 40 unchanged. The narrower-car plan is dropped; the owner confirmed these dimensions on Dec 9 and the older figures were removed from the repo.
 - **Hand-winding drum spindle** designed, printed and assembled by Nov 27 ([doc 06 §5b](06-track-and-mechanical.md), [`cad/winding-spindle/`](../cad/winding-spindle/)): M3 hardware only, 8 mm hex shank for the drill chuck. A winding procedure was written (7 layers of 28 turns plus 4, about 90 g of copper per coil, calculated). The Ø1.2 mm start-lead hole did not show on the print; drill it out.
 - Docs 01, 04, 06, 09, 11 and the README were updated.
 
@@ -48,7 +48,7 @@ Not compared in this entry: README key numbers still match `coil_launcher_design
 1. Tube v3 fit tests: arm-to-slot clearance is 0.23 mm in CAD; print `spiral_18` and the tube_A stub first.
 2. Board top height at the joint (z = -37 vs "about 20 mm above the board"): owner has not answered (doc 09 §C.11).
 3. Roof feather edge (s = 92-97 mm), tube_A lip-down overhang support, saddle and strap position, plates 6 and 9 to update.
-4. Car: confirm it is the Hot Wheels car (doc 09 §C.10).
+4. Car dimensions: confirmed by the owner Dec 9 (doc 06 §1); nothing open.
 5. Everything open in the earlier Dec 9 entries (winder driver module, T8 nut checks, IRF9540N, firmware, electronics). The hand-winding spindle is also the fallback if the automatic winder is not ready (the owner's winder deadline was Thu Dec 10).
 
 ### Next steps
