@@ -4,6 +4,8 @@ Source: project notes `coil_winder_build.md` and `coil_winder_bom.md` (both mark
 
 **Status (updated Dec 9 evening):** electronics are partly bench-tested: the spindle motor turns under the Nano and an A4988, and the traverse motor and its wiring work with the module that is now in the traverse position (details in "Bench log" below). The traverse driver module that first failed has not been replaced or retested. Mechanical parts: designed and checked in CAD (no collisions at either end of carriage travel; printed parts are closed solids) and in a step-count simulation (200.0 turns, 19.6 mm traverse per layer, 7 full layers plus 4 turns). **There is no record that anything mechanical is printed. `coil_winder.ino` has not been run on a real Nano; a separate Serial-controlled test sketch (`motor_test_serial.ino`) has.** The CAD, STL and 3MF files were delivered in a chat zip (`coil_winder_package.zip`) and are not in this repo.
 
+> **Hand-winding alternative (Nov 26-27):** a printed drum spindle for a cordless drill (M3 hardware only) was printed and assembled by the owner; see [doc 06 §5b](06-track-and-mechanical.md) and [`cad/winding-spindle/`](../cad/winding-spindle/). No coil is recorded as wound yet.
+
 ## What it does
 
 A Nano drives two NEMA17 steppers through two A4988 drivers in lockstep. One motor spins the mandrel. The other turns a lead screw that moves the wire guide one wire width per turn and reverses every 28 turns. It winds the launcher's 200-turn, 22 AWG, 20 mm wide coil without hand counting, replacing the drill-driven jig in [doc 06 §5](06-track-and-mechanical.md) (which is still documented there).

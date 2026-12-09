@@ -83,6 +83,15 @@ Source: `coil_winder_bom.md` and `coil_winder_build.md`, updated Dec 2, 2026. Es
 
 \1 `coil_winder_bom.md` (marked updated Dec 2) still lists a Tr8x2 lead screw (2 mm lead, 1 start) under "Still to buy", while the build packet and sketch use the 8 mm lead T8 as ordered. This repo follows the build packet and sketch; the project BOM file has not been corrected. Confirm which screw was actually ordered. Tr8x2 would need `LEAD_MM = 2.0` (and a different `BACKLASH_STEPS`).
 
+## Tube joint and hand-winding spindle hardware (Nov 25-26)
+
+| Qty | Part | Notes |
+|---|---|---|
+| 6 + 6 | M3×16 socket-head screws + stainless M3 hex nuts | Tube_A / tube_B flange joint (doc 06 §4e). From the owner's 1120-piece M3 screw assortment (M3×6/8/10/12/16/20/25/30) and 300-piece 304 stainless M3 nut set (5.5 AF × 2.4 mm assumed; measure). |
+| 6 | M3×30 screws | Drum spindle loose cheek (doc 06 §5b) |
+| 4 | M3×10 screws | Drum spindle shank flange |
+| 10 | Stainless M3 hex nuts | Drum spindle nut pockets |
+
 ## Wiring and build supplies
 
 - 16 AWG silicone wire (bank bus and coil loops); 24 AWG stranded hookup wire (everything else).

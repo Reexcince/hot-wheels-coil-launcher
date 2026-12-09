@@ -6,7 +6,7 @@ A toy car with neodymium magnets rolls down a 3D-printed spiral track. At the bo
 
 The required op amp / linear IC content is the **capacitor-bank charge controller**: an LM393 comparator with hysteresis and a TL431 2.5 V reference turns the LM317 constant-current chargers off when the bank reaches an adjustable set point. The bank voltage sets how hard the car is thrown, so this analog loop is what makes the car land on the tray.
 
-> **Status (Dec 9, 2026):** Design is complete on paper and in CAD. Most of the track has been printed; the redesigned tube, `spiral_18` reprint, tube saddle, PVC supports and `spiral_02` / `tray_neck_half` are in CAD only (plates 6–9, not printed). Electronics are not built yet (the wiring diagram now includes a breadboard split and a perfboard plan), firmware is not written yet, and no coil has been wound or tested. An automatic coil winder is designed ([docs/11](docs/11-coil-winder.md)); as of Dec 9 its spindle motor has been run from a Nano and the traverse motor works with one of the two driver modules, the other module is suspect, and no record shows its mechanical parts printed. After the plate 6 print, the tube_A/tube_B joint is loose and the tube_A latch arms broke, so the tube joint is being redesigned. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
+> **Status (Dec 9, 2026):** Design is complete on paper and in CAD. Most of the track has been printed; the redesigned tube, `spiral_18` reprint, tube saddle, PVC supports and `spiral_02` / `tray_neck_half` are in CAD only (plates 6–9, not printed). Electronics are not built yet (the wiring diagram now includes a breadboard split and a perfboard plan), firmware is not written yet, and no coil has been wound or tested. An automatic coil winder is designed ([docs/11](docs/11-coil-winder.md)); as of Dec 9 its spindle motor has been run from a Nano and the traverse motor works with one of the two driver modules, the other module is suspect, and no record shows its mechanical parts printed. After the plate 6 print, the tube_A/tube_B joint was loose and the tube_A latch arms broke; the tube joint, latch and transition were redesigned in CAD on Nov 24-25 ([doc 06 §4e](docs/06-track-and-mechanical.md), [`cad/tube-v3/`](cad/tube-v3/)) but not printed or tested. A hand-winding drum spindle was printed and assembled (Nov 27, [doc 06 §5b](docs/06-track-and-mechanical.md)); no coil is recorded as wound. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
 
 ---
 
@@ -47,13 +47,14 @@ Gravity does most of the work: the car starts about 450 mm above the bottom of t
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Dated progress log: what changed each day, what is built, open issues, next steps |
 | [docs/10-glossary.md](docs/10-glossary.md) | Terms and abbreviations for readers new to the project |
 | [docs/11-coil-winder.md](docs/11-coil-winder.md) | Automatic coil winder (Nano, 2 steppers, lead screw): design, settings, parts, status |
+| [cad/](cad/) | Tube v3 (flange joint, latch, 70 mm transition) and hand-winding spindle: STEP, 3MF, build scripts |
 | [winder/](winder/) | `coil_winder.ino`, `motor_test.ino` and `motor_test_serial.ino` for the winder |
 
 ## Key numbers (all estimates unless marked)
 
 | Item | Value |
 |---|---|
-| Car | 32 × 80 × 15 mm, ~40 g with 3 stacked N52 8 × 5 mm disc magnets |
+| Car | Hot Wheels car, 29.4 W × 15.5 H × 78.7-83 L mm per the owner (earlier measurement 32 × 80 × 15 mm), ~40 g with 3 stacked N52 8 × 5 mm disc magnets; cannot be changed (doc 09 §C.10) |
 | Target | Landing tray front edge 305 mm across, 305 mm up from muzzle |
 | Muzzle speed needed | 2.90–3.02 m/s to land on the pad; aim ≈ 2.95 m/s (window only ±2%) |
 | Launch tube | 65° incline, 176 mm straight, 44 mm OD / 40 mm ID |
@@ -79,4 +80,4 @@ The bank stores about **13.5 J at 24 V** (up to ~16 J at the maximum 27.5 V set 
 
 ## Credits
 
-Designed by the project owner with design, calculation and CAD assistance from Claude (Anthropic) across a series of chats from Nov 4 to Nov 23, 2026. This documentation was compiled from those chats and the project notes.
+Designed by the project owner with design, calculation and CAD assistance from Claude (Anthropic) across a series of chats from Nov 4 to Nov 27, 2026. This documentation was compiled from those chats and the project notes.

@@ -104,3 +104,9 @@ This is the story of how the design got to where it is, compiled from every chat
 - **Nov 22:** The wiring diagram grew to 12 sheets (breadboard split, "no breadboard" list, perfboard plan and nets). The owner reported VIN is not beside the USB connector; the Nano header order was corrected on every affected sheet (doc 03). The perfboard was confirmed as 26 × 31 holes. Wooden base estimate (~1340 × 490 mm) and screw count (~36 × #6 self-tapping) were worked out (doc 06 §4b).
 - **Nov 23:** A sheet 13 back (solder-side) view and an interactive build checklist (85 wires, 42 parts, front/back toggle) were added; U6 was moved one hole toward the Nano.
 - **Nov 24:** The scheduled run on this date could not reach the repo (access not enabled for the session). The repo was updated manually in a chat instead; see [PROGRESS.md](PROGRESS.md).
+
+## Phase 8 - Tube v3 and hand-winding spindle (Nov 24-27, 2026)
+
+- **Nov 24-25 (tube chat):** read the plate 6 problems, then redesigned the tube joint, the track-to-tube transition and the latch (doc 06 §4e). The owner chose a six-screw M3 flange joint (after ordering stainless M3 nuts), a 70 mm transition and latch option B (arms moved onto `spiral_18`). The owner stated the car is a Hot Wheels that cannot be changed and that the printed v2 round tube works well, so the tube dimensions stayed. tube_A, tube_B and the reworked `spiral_18` were built in CAD and exported as STEP and 3MF on Nov 25 (not printed).
+- **Nov 26:** a printed drum spindle for hand-winding the coils was designed in an interactive back-and-forth (doc 06 §5b); STEP and 3MF files made on request.
+- **Nov 27:** the owner reported the spindle assembled and asked how to start winding; start-lead hole turned out too small to see after printing (drill it out).

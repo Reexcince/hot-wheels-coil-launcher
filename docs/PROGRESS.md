@@ -2,6 +2,33 @@
 
 Dated entries, newest first. Each entry records only what the project notes and chats support. Performance numbers remain model estimates until bench tests replace them.
 
+## 2026-12-09 (third sync: tube and spindle work from Nov 24-27)
+
+**Why this entry exists:** the earlier Dec 9 syncs covered the winder, BOM and open-issue backlog and the winder bench results but missed the Nov 24-27 tube chat, so the repo still listed the tube joint as undecided. This entry brings it up to date. Sources: that chat and the project docs; nothing was measured or printed by Claude.
+
+### Changed since the earlier Dec 9 entries
+- **Tube v3 designed in CAD** ([doc 06 §4e](06-track-and-mechanical.md), [`cad/tube-v3/`](../cad/tube-v3/)): flat-flange joint with six M3×16 screws and stainless nuts, 70 mm U-channel to round transition, latch arms moved onto `spiral_18` (option B). tube_A, tube_B and the reworked `spiral_18` are single valid solids; STEP and 3MF files made Nov 25. **Not printed, not tested.** Plates 6 and 9 not updated (owner's rule: wait for approval).
+- **Car:** the owner said it is a Hot Wheels that cannot be changed (78.7 / 83 L × 29.4 W × 15.5 H mm; wheels 30 mm outside, 6 mm wide; axles 55 mm apart) and that the printed v2 round tube "works super well". Tube OD 44 / ID 40 unchanged. The narrower-car plan is dropped unless the owner says otherwise (doc 09 §C.10).
+- **Hand-winding drum spindle** designed, printed and assembled by Nov 27 ([doc 06 §5b](06-track-and-mechanical.md), [`cad/winding-spindle/`](../cad/winding-spindle/)): M3 hardware only, 8 mm hex shank for the drill chuck. A winding procedure was written (7 layers of 28 turns plus 4, about 90 g of copper per coil, calculated). The Ø1.2 mm start-lead hole did not show on the print; drill it out.
+- Docs 01, 04, 06, 09, 11 and the README were updated.
+
+### Built / printed so far (per the owner's messages)
+- **Printed:** the items listed in the earlier Dec 9 entry, the v2 round tube (reported working), and the drum spindle (assembled).
+- **In CAD only:** tube v3 (tube_A, tube_B, `spiral_18` reworked), `spiral_02`, `tray_neck_half`, saddle and strap, PVC supports.
+- **Winding:** no coil is recorded as wound or measured.
+
+### Open issues
+1. Tube v3 fit tests: arm-to-slot clearance is 0.23 mm in CAD; print `spiral_18` and the tube_A stub first.
+2. Board top height at the joint (z = -37 vs "about 20 mm above the board"): owner has not answered (doc 09 §C.11).
+3. Roof feather edge (s = 92-97 mm), tube_A lip-down overhang support, saddle and strap position, plates 6 and 9 to update.
+4. Car: confirm it is the Hot Wheels car (doc 09 §C.10).
+5. Everything open in the earlier Dec 9 entries (winder driver module, T8 nut checks, IRF9540N, firmware, electronics). The hand-winding spindle is also the fallback if the automatic winder is not ready (the owner's winder deadline was Thu Dec 10).
+
+### Next steps
+1. Approve tube v3, then update plates 6 and 9 and print the fit test.
+2. Wind and measure coil 1 on the spindle (expect about 1.63 Ω); test whether it slides over tube_B.
+3. Decide coil positions along the barrel and design the coil stand.
+
 ## 2026-12-09 (second sync, evening)
 
 **Why this entry exists:** the earlier Dec 9 sync (commit 2b8fa9c) was written from the project docs, which were last modified Dec 3. This chat (Dec 2 to Dec 8) contains winder bench results and a wiring revision that were not in any doc. Everything below comes from the owner's reports in chat; measurements are the owner's meter readings.

@@ -11,6 +11,7 @@ Printer: **Bambu Lab H2D**, 0.4 mm nozzle (plates laid out for the 260 × 280 mm
 - Measured: **32 mm wide, 80 mm long, 15 mm tall**, about **40 g** with magnets (bare car ~27 g). (An earlier measurement of a different car was 31.8 × 19.1 mm.)
 - Magnets: 3 stacked N52 discs, 8 × 5 mm, mounted low with poles along the direction of travel, on the side nearest the tube wall. Glue or tape them on (screws aren't practical on a die-cast car).
 - **Planned change:** the round 40 mm tube bore may not let a 32 mm-wide car sit flat (its lower corners would ride up the curved wall). The owner plans to **3D print a narrower car** (C7 Corvette-style body scaled to ~24–26 mm wide, ≤ 20–22 mm tall, 60–80 mm long) so the coil design and 40 mm bore can stay. A C7 scaled to ~24 mm wide is roughly 58 × 24 × 16 mm.
+- **Nov 24-25 update (owner):** the car is a Hot Wheels car and **cannot be changed**, so the narrower-printed-car plan above is dropped unless the owner says otherwise (see doc 09 §C.10). Owner's figures: 78.7 L × 29.4 W × 15.5 H mm (overall length later given as 83 mm); wheels 30 mm outside to outside, frame 28 mm, wheel width 6 mm; axle to axle 55 mm, rear axle to back 10 mm, front axle to front 18 mm; ground clearance 4 mm at the front bumper edges (the centre is higher), 2 mm in the middle, 3 mm at the rear. The owner printed the v2 round tube (OD 44, ID 40) and reports it "works super well", so the round bore stays. These dimensions match the scanned toy-car STL below.
 - A separate chat repaired a phone 3D scan of a Red Bull F1 toy car into a watertight 78.7 × 29.4 × 15.5 mm STL for SolidWorks.
 
 ## 2. Track geometry (track_v3)
@@ -106,6 +107,8 @@ Replaces the old butt-jointed tube_A / tube_B and the old `spiral_18`. Source: p
 
 ### 4c. Problems found after printing plate 6 (Nov 21; from the Nov 24 tube handoff)
 
+> **Dec 9 update:** problems 1-3 below are addressed by the CAD redesign in §4e (Nov 24-25). Not yet printed.
+
 Plate 6 was printed Nov 21 and showed three problems with the §4a tube design:
 
 1. The `tube_A` / `tube_B` snap-tongue joint is **loose and wobbly**. Redesign needed.
@@ -128,6 +131,24 @@ Print status caveat: the Nov 24 doc 06 and progress log list the old `tube_A` as
 - **Tube dimensions (CAD, v2, centerline lengths):** 44 mm OD, 40 mm ID, 2 mm wall, round. `tube_A` about 140 mm (60 mm straight, the first 30 mm being the U-channel stub, plus an 80 mm arc); `tube_B` about 256 mm (80 mm arc plus the 176 mm straight barrel); total about 396 mm. Arc radius 110 mm (an assumed value), about 83.5° of turn split about 41.7° each side of the joint; entry slope 18.53°; barrel 65°. Tube axis 23 mm above the board's zero level at the start (3 mm floor plus 20 mm, an assumption). `tube_B` collar 52 mm OD, 44.4 mm bore, 28 mm long. These are the v2 values being redesigned (§4c).
 - **STEP files and viewer provided in chat:** `spiral_18_reprint.step` (with the female latch pockets) and `spiral_18_printed_original.step` (as printed, no socket), same coordinates as `track_v2.step`; a private 3D viewer of both at https://claude.ai/artifact/BDrGvmmC9ztj5Tf8mbGhbG. `plate_9a_print_now.3mf` holds only `spiral_02` and `sp2_cap1`, the two unprinted parts that do not depend on the tube. These files are not in this repo.
 
+### 4e. Tube v3: flange joint, latch B and 70 mm transition (Nov 24-25, 2026; CAD only, not printed)
+
+Replaces the §4a joint and latch and answers the three §4c problems. Files and scripts: [`cad/tube-v3/`](../cad/tube-v3/). Plates 6 and 9 and the saddle and strap are **not** updated yet (the owner said to wait for approval before updating plates).
+
+**Goals (owner, Nov 24):** (1) connect tube_A to tube_B, (2) connect the tube to the track (`spiral_18`), (3) a smooth change from the U-channel to the round tube. Tube dimensions stay as printed in v2: OD 44, ID 40, round, bore 40 mm with no step. Muzzle stays at about x 266, z 221.
+
+**Decisions (owner):**
+- **Joint:** flat flanges with **six M3×16 socket-head screws** and stainless M3 hex nuts (the owner has an M3 screw assortment kit and 300 304-stainless M3 nuts). Rejected earlier: printed M3 threads, bayonet ring. Flanges are Ø70 × 9 mm on each tube at the joint (s = 140.2 mm along the path, about 23.2° into the arc). tube_A has a 2 mm alignment lip (ring r 23-25), tube_B a matching 2.2 mm groove (r 22.8-25.2) plus a key tab and notch at the top so it assembles one way. Screws on a Ø58 circle at 30° + 60°k from the top; Ø3.4 holes, Ø6.2 × 3.2 counterbores on tube_A, 5.8 AF × 2.8 hex pockets on tube_B.
+- **Transition length 70 mm** ("70 mm is right"), from s = 30 to 100 mm: 30 mm straight plus 40 mm into the arc. The U-channel floor top drops 1.05 mm to the bore bottom, the walls curl in, and the roof slot closes at about s = 92 mm. Built as a loft of morphing sections (see `cad/tube-v3/transition_sections.png`).
+- **Latch option B:** the male latch arms move onto the **low end of `spiral_18`** (printed flat so the layers run in-layer, no support touches them), and tube_A gets pads, slots, catch windows and a floor recess. `spiral_18`'s high end (the end that mates with `spiral_17`) is unchanged; that is my assumption, not checked in the STEP. The owner said the female end of `spiral_18` must stay the same so it attaches to `spiral_17`; everything else was open.
+- Arm design values (guesses, untested): arm 2.6 mm thick, 20 mm long, 8.4 mm tall, R1.0 root fillets, barb with a steep retention face (about 60°) and an 18° lead-in, floor tongue 7.5 mm long; estimated tip deflection 0.9 mm and strain about 0.9 %.
+
+**Checks done in CAD:** tube_A, tube_B and the reworked `spiral_18` are each one valid solid (56.3, 86.8 and 21.0 cm³); no overlap between spiral_18 and tube_A or between tube_A and tube_B; closest arm-to-slot approach 0.23 mm after the catch window was widened (target 0.3 mm); flange lowest point z = -28.6 mm (tube_A) / -25.0 mm (tube_B); the reconstructed path reproduces the muzzle at (265.9, 221.3).
+
+**Print orientation (calculated, not tested):** each tube stands on its mating face and leans about 41.7° from vertical. tube_A prints lip-down, so its flange overhangs a 2 mm lip and may need a little support. tube_B is 197 × 70 × 219 mm on the plate, `spiral_18` 109 × 80 × 24 mm with the floor levelled.
+
+**Not verified / open:** (1) board clearance at the joint: the design summary says the board top is z = -37 (about 8 mm under the flange), but §4a says the tube is only about 20 mm above the board near the saddle; the owner has not given the board top z; (2) the saddle and strap may not need to move (the flange reaches 9 mm past the joint and the saddle starts 18 mm past it) but this was not checked; (3) the roof is thinner than 1.2 mm for about 5 mm at the transition closure (s = 92-97 mm, feather edge); (4) the latch fit, snap force and screw fit are untested, so print `spiral_18` and the tube_A stub first as a fit test; (5) the `spiral_18` high end was not inspected; (6) nut size 5.5 AF × 2.4 mm assumed; (7) coil positions along the barrel are still undecided.
+
 ## 5. Coil-winding jig ("spool with detachable drill adapter")
 
 Winds each coil directly onto the printed launch tube while a cordless drill spins the tube. An automatic winder (Nano + 2 steppers) was designed later; see [doc 11](11-coil-winder.md).
@@ -146,6 +167,16 @@ Winds each coil directly onto the printed launch tube while a cordless drill spi
 - Estimates to test-fit first: 0.4 mm plug clearance, 2.5 mm M3 tap holes, clip flex. Run the drill slowly.
 
 **Winding procedure:** 8 layers × 28 turns of 22 AWG, Kapton tape between layers, ~30.8 m per coil. Wind one coil at a time. Sand the enamel off the lead ends (400 grit) before soldering. Build and test coil 1 alone before winding the rest.
+
+### 5b. Hand-winding drum spindle (Nov 26-27, 2026; printed and assembled by the owner)
+
+A simpler alternative to the direct-on-tube jig above and to the automatic winder: a printed drum the coil is wound on, then slid off and onto tube_B. Files: [`cad/winding-spindle/`](../cad/winding-spindle/). The owner has no M8 hardware (only M3), so it uses only M3 screws and an 8 mm hex shank gripped by the drill chuck.
+
+- **Parts:** fixed cheek + drum (Ø66 cheek, drum 44 OD / 38 ID, 20.4 mm between the cheeks), loose cheek (5 mm, 6 mm spigot centres it in the drum), shank (8 mm across flats × 40 mm, 36 mm square flange, printed standing on the flange).
+- **Fasteners:** 6 × M3×30 (loose cheek, on a Ø32.8 circle, nuts captured in the fixed cheek), 4 × M3×10 (shank flange, on a Ø18 circle), 10 stainless M3 nuts (5.8 AF × 2.4 mm pockets, assumed). A Ø1.2 mm start-lead hole in the fixed cheek (it can print closed; drill it out) and rim notches for the leads.
+- **Print settings (estimates, owner printed them):** PETG, 0.2 mm layers; shank 6 walls, 100 % infill; cheeks and drum 4 walls, 20 % gyroid; no supports.
+- **Winding:** cordless drill clamped on its side, low gear, about 60-100 rpm, count by hand. 2 turns of smooth tape on the drum set the coil ID to about 44.25 mm (a guess; not yet tested whether the coil slides over tube_B). 200 turns = 7 layers of 28 plus 4 turns, 20.4 mm wide with about 1 mm slack (wire assumed 0.69 mm with enamel), about 54 mm OD. Copper mass about 90 g (about 92-95 g with enamel and tape) per coil, 30.8 m of wire, calculated not weighed. Expected resistance about 1.63 Ω (design value).
+- **Status:** assembled (Nov 27). No coil is recorded as wound or measured yet.
 
 ## 6. Earlier track/stand concept (superseded)
 
