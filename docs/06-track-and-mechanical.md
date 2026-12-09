@@ -149,6 +149,16 @@ Replaces the §4a joint and latch and answers the three §4c problems. Files and
 
 **Not verified / open:** (1) board clearance at the joint: the design summary says the board top is z = -37 (about 8 mm under the flange), but §4a says the tube is only about 20 mm above the board near the saddle; the owner has not given the board top z; (2) the saddle and strap may not need to move (the flange reaches 9 mm past the joint and the saddle starts 18 mm past it) but this was not checked; (3) the roof is thinner than 1.2 mm for about 5 mm at the transition closure (s = 92-97 mm, feather edge); (4) the latch fit, snap force and screw fit are untested, so print `spiral_18` and the tube_A stub first as a fit test; (5) the `spiral_18` high end was not inspected; (6) nut size 5.5 AF × 2.4 mm assumed; (7) coil positions along the barrel are still undecided.
 
+### 4f. Capacitor bank holder (Dec 2, 2026; CAD only, not printed)
+
+A printed tray for the 4700 µF caps, in [`cad/`](../cad/): `cap_holder_20.stl` (5 × 4 pockets, two separate 10-cap banks, 116.6 × 101.6 × 23 mm) and `cap_holder_10.stl` (one bank, 5 × 2, 116.6 × 53.6 × 23 mm). `cap_holder.py` regenerates them (trimesh + manifold3d). Both meshes are watertight. The owner prints on a Bambu H2D; the tray is far smaller than its bed.
+
+- **Inputs:** cans 18 mm diameter × 25 mm high, as given by the owner; 7.5 mm lead spacing assumed (leads run along the row direction).
+- **Pockets:** 18.6 mm diameter, 12 mm deep (13 mm of the can shows), pitch 21 mm, 27 mm between the two banks.
+- **Leads:** two 2 mm holes per cap. In each pair of rows the + leads face each other, so the + wires sit between the rows and the − wires on the outer sides. The underside has 3.4 mm × 2 mm grooves along every lead line for bare or 16 AWG bus wire; they run out through the sides, and the wires of a bank are joined at the ends.
+- **Marks and mounting:** a small slot on the top face marks the − side of every cap. Four 12 mm corner posts, 7 mm tall, lift the tray so the solder joints clear the table, with M3 clearance holes (3.4 mm).
+- Print flat on the posts, no supports. PETG suggested for heat. The hole spacing, pocket clearance and fit have not been tested.
+
 ## 5. Coil-winding jig ("spool with detachable drill adapter")
 
 Winds each coil directly onto the printed launch tube while a cordless drill spins the tube. An automatic winder (Nano + 2 steppers) was designed later; see [doc 11](11-coil-winder.md).

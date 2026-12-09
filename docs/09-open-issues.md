@@ -1,6 +1,6 @@
 # 09 – Open issues, assumptions and next steps
 
-Status as of **Nov 20, 2026**, with items marked *Dec 9* added from the Nov 24 – Dec 7 project notes.
+Status as of **Nov 20, 2026**, with items marked *Dec 9* added from the Nov 24 – Dec 7 project notes and items marked *Dec 9 (chat)* added from chat work between Nov 22 and Dec 8.
 
 ## A. Blocking issues
 
@@ -17,6 +17,8 @@ Status as of **Nov 20, 2026**, with items marked *Dec 9* added from the Nov 24 �
 
 The op amp / linear IC requirement is met by the **LM393 comparator + TL431 reference** charge cut-off (earlier designs used an LM358 comparator on the break-beam or on the bank). Confirm with the instructor that a comparator-based control loop counts. If not, a fallback discussed early on was an op amp gain stage on a sensor signal.
 
+*Dec 9 (chat):* on Nov 30 the owner said they need a true op amp and that the LM393 is already soldered. There is no true op amp in the current design (LM393 comparator, TL431, LM317s, LM2596), and the Nano's ATmega328P has none (only an analog comparator on D6/D7 and a 10-bit ADC). Proposed in the chat, **not decided and not on any diagram**: add an LM358 (dual op amp, same pin numbers as the LM393) as a unity-gain buffer on the A0 bank divider, powered from the Nano's 5 V. Pin 3 = divider tap, pin 2 tied to pin 1, pin 1 = A0 (optionally via 1 kΩ), pin 8 = 5 V with 100 nF, pin 4 = ground; unused half: pin 5 to ground, pin 6 tied to pin 7. It also fixes a real issue: the 100 kΩ / 10 kΩ divider presents about 110 kΩ to the ADC (about 2.4 V at 26 V) against the recommended 10 kΩ or less. The LM358 input range at 5 V is about 0 to 3.5 V. This would need new holes on sheet 11, the netlist, the checklist and the BOM. Ask the instructor which kind of op amp circuit counts before adding it.
+
 ## C. Conflicts between documents (logged, not silently fixed)
 
 1. **A0 divider ground:** the wiring guide §2 says dividers return on the logic-ground wire; §7 just says GND. Drawn to LOGIC_GND.
@@ -30,6 +32,7 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 9. **Traverse driver module** (*Dec 9 evening*): the module that failed in the traverse position needs retesting in the spindle position or replacing; the owner's deadline for the winder was Thursday Dec 10 and the fallback is hand-guiding the wire while the spindle turns (doc 11).
 10. **Narrower car vs Hot Wheels car** (*Dec 9*): docs 06 §1 and the Nov 24 handoff say the owner would print a narrower C7 Corvette-style car; in the Nov 24-25 chat the owner said the car is a Hot Wheels and cannot be changed. Not resolved: confirm which car is used.
 11. **Board top height at the tube joint** (*Dec 9*): the design summary says z = -37 mm (about 8 mm under the new flange); doc 06 §4a says the tube is about 20 mm above the board near the saddle. Measure the board top at the joint.
+12. **Capacitor count** (*Dec 9 (chat)*): the design uses 10 × 4700 µF; the owner has 20. All numbers in these docs are for 10. Arithmetic for 20 and the staged-charging hazard are in doc 03 §3; the simulator has not been re-run.
 
 ## D. Unverified assumptions
 
@@ -45,7 +48,10 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 | Support positions on the board | CAD choice | Dry-fit on the real board |
 | Receiver polarity | LOW = unbroken | Test sketch |
 | H2D bed / plate sizes | From memory | Slicer |
-| Perfboard layout (U6 moved Nov 22–23) | Script-checked for hole collisions only | Continuity check of every net before power |
+| Perfboard layout (U6 and C11 moved Nov 22–23) | Script-checked for hole collisions only; nets not re-traced after the moves | Continuity check of every net before power |
+| Perfboard letters (columns a–ae, rows a–z read from the back) | Owner's description; assumes the board is flipped left to right | Compare a few holes on the real board with sheet 13 |
+| IR module wire colors and connector ends | Guide: emitter red/black, receiver red/black/white-yellow; header type depends on the ends | Look at the modules; test sketch |
+| Capacitor can size | 18 mm × 25 mm as given by the owner; 7.5 mm lead spacing assumed | Calipers on the caps |
 | Board size ~1340 × 490 mm | CAD extents + 25 mm | Dry-fit on the real board |
 
 ## E. Suggested next steps
@@ -61,3 +67,4 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 9. Update the spreadsheets to the final design.
 10. Get instructor sign-off on the comparator loop.
 11. *Dec 9:* decide the tube joint and revise the parts; get a working second A4988 (or borrow one), set Vref and run `winder/motor_test_serial.ino` option 3; measure the T8 nut when it arrives, then print and test-fit the winder carriage before the other winder parts.
+12. *Dec 9 (chat):* decide the op amp question with the instructor (doc 09 §B), decide whether to wire 10 or 20 caps and print the holder, and re-trace the perfboard nets near U6 and C11 before soldering.

@@ -64,6 +64,26 @@ ALL grounds meet at ONE point: the BANK - terminal (star ground).
 
 Stored energy E = ½CV²: 13.5 J at 24 V, 8.0 J at 18.5 V, ~17.8 J at 27.5 V (see doc 09 about the safety-note figure).
 
+**All four coils share this one bank.** Every coil MOSFET returns to the same BANK− and every coil draws from the same BANK+, so the bank voltage steps down with each pulse and is refilled only after the whole shot. The simulator estimate is ~10 J per shot, 24 V down to about 13 V; because a pulse into a fixed coil draws less charge at lower voltage, the later pulses take smaller steps and the last coil starts from a lower voltage than the first. The 0.6 A charger is too small to matter during the pulses. The trip point is expected to be 18–19 V, not 24 V, so the real sag should be smaller in volts. All of this is a model estimate (force good to ~2–3×); bring-up step 4 pulses each coil to check it.
+
+### Using 20 capacitors instead of 10 (Dec 2–3, 2026; arithmetic only, not adopted)
+
+The owner said on Dec 2 that they have 20 of the 4700 µF caps. The design and every number in these docs use 10. The two banks can stay separate; the arithmetic for all 20 in parallel (94 mF) is:
+
+| | 10 caps (47 mF) | 20 caps (94 mF) |
+|---|---|---|
+| Energy at 18 / 24 / 26 / 27.5 V | 7.6 / 13.5 / 15.9 / 17.8 J | 15.2 / 27.1 / 31.8 / 35.5 J |
+| Charge from empty to 24 V at 0.6 A | 1.9 s | 3.8 s |
+| Charge from 13 V to 24 V | 0.9 s | 1.7 s |
+| Heat in the four LM317s, empty to 24 V (assumes ~28.25 V across them at the start) | ~18 J (~2.4 W each for 1.9 s) | ~37 J (~2.4 W each for 3.8 s) |
+| Bleeder (2 kΩ): 24 V to under 5 V / to 1 V / the "5RC" figure | 2.5 / 5 / 8 min | 4.9 / 10 / 16 min |
+
+- A 1 kΩ bleeder (ten 10 kΩ in parallel, ~0.58 W total at 24 V, ~0.06 W each) halves every bleed time.
+- If a shot removes the same charge as the 10-cap case (~0.52 C, inferred from the BOM's 13 V to 24 V recharge, not measured), the 20-cap bank would sag only about 5.5 V (24 V to ~18.5 V) and recharge in about 0.86 s, so the later coils would see a higher voltage and push slightly harder. The simulator has **not** been re-run for 20 caps. The 10-cap run already overshoots the pad at 24 V, so the trip point would have to come down.
+- A short across 20 caps dumps twice the energy (27 J at 24 V): keep bank bus wires short and solid.
+- **Staged charging does not work with a simple switch.** Connecting an empty second bank across a charged first bank makes both settle at half the voltage (24 V to 12 V; 13.5 J to 6.8 J, the rest lost as heat and sparks). The inrush is limited only by the wiring: about 1,200 A for 20 mΩ. A second bank has to charge by its own path and join only when its voltage is within about 0.5 V of the first. Two ways were sketched in the chat and neither was designed: (1) a second P-FET charge switch plus a power N-FET to join the banks and a second divider on A1; (2) a "reserve" bank that refills the first bank after each shot through a 0.5–1 Ω resistor (about 10 A at 5–10 V of difference).
+- Recommendation given: build the first 10-cap bank to the guide and keep the other 10 as a spare. A printed holder for 20 caps (two 10-cap banks) or for one bank is in [`cad/`](../cad/) (doc 06 §4f).
+
 ## 4. Charger (4 identical LM317 current sources)
 
 LM317 pinout (TO-220, text facing you, legs down): **ADJ, OUT, IN**. The tab is OUT, so insulate it from the heatsink if heatsinks can touch.
@@ -196,7 +216,11 @@ Earlier wiring sheets drew this column backwards (VIN at the USB end, A7 … A0)
 - **Two ground nets stay separate on the board:** LOGIC_GND (TB3) and NANO_GND (TB4), each by its own wire to the star ground at BANK−. BANK+ sense enters at TB2-2 and feeds both R10 (cut-off divider) and R32 (A0 divider).
 - Jumpers are solder-side point-to-point. The layout was checked by script for hole collisions and net conflicts (none), but routing lines are schematic: verify each net with continuity before power (list on sheet 12). The A0 jumper is a long run; use insulated wire.
 - Sheet 13 is a back (solder-side) view, mirrored left to right. An interactive build checklist (85 wires, 42 parts, with a front/back toggle) was published as a separate page.
-- **Nov 22–23:** U6 was moved one hole toward the Nano (pins now at holes (22,9), (23,9), (24,9)); sheets 11 and 13, the PDF and the checklist were regenerated. The nets were not re-traced after this move, so re-check wires near U6.
+- **Nov 22–23:** U6 was moved one hole toward the Nano (REF, A, K now at holes j-i, i-i, h-i, i.e. numeric (22,9), (23,9), (24,9)); sheets 11 and 13, the PDF and the checklist were regenerated. C11 was also moved one hole to the right, to l-k and j-k (numeric (20,11), (22,11)). The nets were not re-traced after either move, so re-check wires near U6 and C11.
+- **Hole names (Dec 8):** the owner's board is lettered, not numbered. Read from the **back**, columns run a–z then aa–ae from left to right along the long edge (31 holes) and rows run a–z from top to bottom (26 holes). A hole is written column-row, for example `q-k`. The front (component) view is the mirror image: its columns run ae to a from left to right and its rows still run a–z top to bottom. This assumes the board is flipped like a page, left to right; confirm if it is flipped end over end. The letters appear on all four edges of sheets 11 and 13 and the checklist, which shows only letters, no numbers.
+- **IR headers on the perfboard (Dec 8):** five 2-pin emitter headers E1–E5 (GND on row u, 5V on row v: E1 u, E2 t, E3 s, E4 r, E5 q) and five 3-pin receiver headers (SIG row t, GND row u, 5V row v: B1 column ac, B2 aa, B3 y, B4 w, BE p). Receivers go to Nano D2, D3, D4, D5 and D10 through the 10 kΩ pull-ups R27–R31. Wires: emitter red = 5 V, black = GND; receiver red = 5 V, black = GND, white or yellow = signal, per the guide; check against the actual modules and the test sketch. The headers are drawn as 2.54 mm pin headers (one hole apart). If the module wires are bare, soldering them straight into the holes works the same way (use a cable tie or glue as strain relief); screw terminals would need the bottom row redrawn because 5.08 mm blocks are two holes apart.
+- **Use all five beams:** the optional fifth (entry) beam lets the Nano measure speed before coil 1; without it coil 1 uses a fixed pulse. The perfboard already has room for it (E5, BE, R31, D10).
+- **Interactive checklist (Dec 8):** it now opens on the back (letter) view, has a front/back toggle, and has zoom (− / + / Fit buttons, Ctrl or ⌘ + scroll, pinch) and drag to pan; ticks are shared between the views.
 - Generator code (`perf_layout.py` etc.) lives in the chat workspace and is not stored in the project.
 - An EasyEDA/KiCad 5.1 zip (net-label schematic, no footprints) and `netlist.csv` were sent in the chat; import untested.
 

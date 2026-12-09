@@ -42,6 +42,7 @@ The simulator has two big unknowns: the **spiral loss** and the **coil force sca
 
 - **Stored energy:** ~13.5 J at 24 V, ~8 J at 18.5 V, up to ~17.8 J at the 27.5 V maximum set point (the charger can actually reach only ~26 V ≈ 15.9 J from a 30 V supply).
 - Below ~50 V this is **not a shock hazard**, but a short across the bank can arc, spit molten metal, burn you and burst a capacitor. Never short the bank with a tool.
+- If all **20** caps are wired in parallel (94 mF; not the design): ~27 J at 24 V, ~35 J at 27.5 V, and the 2 kΩ bleeder takes ~10 minutes to reach 1 V and ~16 minutes by the 5RC figure. Never join an empty bank across a charged one (doc 03 §3).
 - **Bleeder time:** ~8 minutes to drain with the supply off. **Measure the bank voltage before touching anything.**
 - **Polarity:** a reversed electrolytic can vent violently. Check every cap.
 - **Magnets:** N52 discs snap together hard and can pinch skin or shatter; keep fingers clear when handling them.

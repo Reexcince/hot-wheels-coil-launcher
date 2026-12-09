@@ -6,7 +6,7 @@ A toy car with neodymium magnets rolls down a 3D-printed spiral track. At the bo
 
 The required op amp / linear IC content is the **capacitor-bank charge controller**: an LM393 comparator with hysteresis and a TL431 2.5 V reference turns the LM317 constant-current chargers off when the bank reaches an adjustable set point. The bank voltage sets how hard the car is thrown, so this analog loop is what makes the car land on the tray.
 
-> **Status (Dec 9, 2026):** Design is complete on paper and in CAD. Most of the track has been printed; the redesigned tube, `spiral_18` reprint, tube saddle, PVC supports and `spiral_02` / `tray_neck_half` are in CAD only (plates 6–9, not printed). Electronics are not built yet (the wiring diagram now includes a breadboard split and a perfboard plan), firmware is not written yet, and no coil has been wound or tested. An automatic coil winder is designed ([docs/11](docs/11-coil-winder.md)); as of Dec 9 its spindle motor has been run from a Nano and the traverse motor works with one of the two driver modules, the other module is suspect, and no record shows its mechanical parts printed. After the plate 6 print, the tube_A/tube_B joint was loose and the tube_A latch arms broke; the tube joint, latch and transition were redesigned in CAD on Nov 24-25 ([doc 06 §4e](docs/06-track-and-mechanical.md), [`cad/tube-v3/`](cad/tube-v3/)) but not printed or tested. A hand-winding drum spindle was printed and assembled (Nov 27, [doc 06 §5b](docs/06-track-and-mechanical.md)); no coil is recorded as wound. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
+> **Status (Dec 9, 2026):** Design is complete on paper and in CAD. Most of the track has been printed; the redesigned tube, `spiral_18` reprint, tube saddle, PVC supports and `spiral_02` / `tray_neck_half` are in CAD only (plates 6–9, not printed). Electronics are not built yet (the wiring diagram now includes a breadboard split, a perfboard plan with the board's own hole letters, a solder-side view and an interactive checklist), firmware is not written yet, and no coil has been wound or tested. An automatic coil winder is designed ([docs/11](docs/11-coil-winder.md)); as of Dec 9 its spindle motor has been run from a Nano and the traverse motor works with one of the two driver modules, the other module is suspect, and no record shows its mechanical parts printed. After the plate 6 print, the tube_A/tube_B joint was loose and the tube_A latch arms broke; the tube joint, latch and transition were redesigned in CAD on Nov 24-25 ([doc 06 §4e](docs/06-track-and-mechanical.md), [`cad/tube-v3/`](cad/tube-v3/)) but not printed or tested. A hand-winding drum spindle was printed and assembled (Nov 27, [doc 06 §5b](docs/06-track-and-mechanical.md)); no coil is recorded as wound. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
 
 ---
 
@@ -47,7 +47,7 @@ Gravity does most of the work: the car starts about 450 mm above the bottom of t
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Dated progress log: what changed each day, what is built, open issues, next steps |
 | [docs/10-glossary.md](docs/10-glossary.md) | Terms and abbreviations for readers new to the project |
 | [docs/11-coil-winder.md](docs/11-coil-winder.md) | Automatic coil winder (Nano, 2 steppers, lead screw): design, settings, parts, status |
-| [cad/](cad/) | Tube v3 (flange joint, latch, 70 mm transition) and hand-winding spindle: STEP, 3MF, build scripts |
+| [cad/](cad/) | Tube v3 (flange joint, latch, 70 mm transition), hand-winding spindle (STEP, 3MF, build scripts) and the printable capacitor holder (`cap_holder_10.stl`, `cap_holder_20.stl`, generator script) |
 | [winder/](winder/) | `coil_winder.ino`, `motor_test.ino` and `motor_test_serial.ino` for the winder |
 
 ## Key numbers (all estimates unless marked)
@@ -59,7 +59,7 @@ Gravity does most of the work: the car starts about 450 mm above the bottom of t
 | Muzzle speed needed | 2.90–3.02 m/s to land on the pad; aim ≈ 2.95 m/s (window only ±2%) |
 | Launch tube | 65° incline, 176 mm straight, 44 mm OD / 40 mm ID |
 | Coils | 4 × 200 turns 22 AWG, 20 mm wide, 8 layers × 28 turns, ~1.63 Ω, ~2.0 mH, ~30.8 m wire each |
-| Capacitor bank | 10 × 4700 µF 35 V in parallel = 47 mF; ~13.5 J at 24 V |
+| Capacitor bank | 10 × 4700 µF 35 V in parallel = 47 mF; ~13.5 J at 24 V (the owner has 20; doc 03 §3 has the arithmetic for 20) |
 | Charger | 4 × LM317 current sources, 8.2 Ω each → 0.152 A each, 0.6 A total |
 | Supply | 30 V / 10 A bench supply, current-limited to 1 A |
 | Expected trip point | ~18–19 V (set on the bench) |
@@ -71,6 +71,8 @@ These live in the Claude project "Final Project" and are private to the owner un
 
 - **Interactive launch simulator:** https://claude.ai/artifact/GfMrSTq9BscxwHRyj3t1sx
 - **Printable 8-sheet wiring diagram:** https://claude.ai/artifact/AMB4bjsqTPbhik8xP7Fw6x (also `coil_launcher_wiring.pdf`)
+- **Current 13-sheet wiring diagram (breadboard split, perfboard front and solder-side views, lettered holes):** https://claude.ai/artifact/MLccfNJNhUwqaSHpygpRrW
+- **Interactive perfboard build checklist (85 wires, 42 parts, zoom, front/back):** https://claude.ai/artifact/PXWjqQHp47FXGi7e1kEL1M
 - **CAD:** `track_v2.step` (older full-track model, 586 KB) in the project; the current `track_v3` geometry, STL/3MF print plates and generating Python scripts were delivered as files in the chats (see [docs/06](docs/06-track-and-mechanical.md)).
 - **Spreadsheets:** `coil_launcher_shopping_list_mcu_v2.xlsx`, `coil_launcher_amazon_order_updated.xlsx` (out of date: they predate the 4-coil design).
 
@@ -80,4 +82,4 @@ The bank stores about **13.5 J at 24 V** (up to ~16 J at the maximum 27.5 V set 
 
 ## Credits
 
-Designed by the project owner with design, calculation and CAD assistance from Claude (Anthropic) across a series of chats from Nov 4 to Nov 27, 2026. This documentation was compiled from those chats and the project notes.
+Designed by the project owner with design, calculation and CAD assistance from Claude (Anthropic) across a series of chats from Nov 4 to Dec 8, 2026. This documentation was compiled from those chats and the project notes.

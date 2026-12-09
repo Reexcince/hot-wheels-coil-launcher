@@ -107,6 +107,8 @@ Keep all 10 caps for margin.
 
 The Nano should time the car between the first two beams and adjust the later pulses to absorb shot-to-shot entry-speed changes.
 
+The four coils share one bank, so the ~10 J / 24 V to 13 V figure is the total over all four pulses, not per coil. With 20 caps in parallel the same shot would sag about half as many volts (about 24 V to 18.5 V; an inference, not a simulator result). See doc 03 §3.
+
 ## 7. Why not a much bigger bank? (the 100 J question)
 
 The owner asked how to store 100 J and release it in 1 ms. That is 100 kW average. At 24–30 V it would need thousands of amps through milliohm wiring and a few-turn coil; the 200-turn, 2 mH coil limits current rise to ~12 A/ms and could absorb only ~1 J in 1 ms. Real 100 J / 1 ms builds use 200–450 V pulse capacitors and an SCR or IGBT, which brings real shock danger. The launcher needs only ~0.1–0.2 J of coil work, so the 13.5 J bank is already ample. **Not pursued.**

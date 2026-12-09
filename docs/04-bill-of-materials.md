@@ -17,6 +17,8 @@ Source: `power_bank_bom.md` (updated Nov 16, 2026: Amazon wishlist plus three ad
 | ~34 | #6 × ½ in pan-head self-tapping screws | PVC-to-printed-part, 2 per printed support part |
 | 1 | Base board + fasteners | ~1340 × 490 mm footprint (estimate) |
 
+Capacitors: the owner said on Dec 2 that they have 20 × 4700 µF (the design uses 10; see doc 03 §3). The owner gave the can size as 18 mm diameter × 25 mm high (not independently checked; lead spacing 7.5 mm is assumed). A printed holder for them is in `cad/` (doc 06 §4f).
+
 Also confirm on arrival: the diode kit has at least 4 × 1N5408; the magnet assortment has 8 × 5 mm discs (need 3); the 5×20 mm fuse holder is rated for 20 A.
 
 ## Bank and charger

@@ -2,6 +2,33 @@
 
 Dated entries, newest first. Each entry records only what the project notes and chats support. Performance numbers remain model estimates until bench tests replace them.
 
+## 2026-12-09 (fourth sync, wiring and capacitor chat work from Nov 22 to Dec 8)
+
+**Why this entry exists:** the earlier Dec 9 syncs were written from the project docs and other chats, but a long chat on the wiring diagram and perfboard produced work that was never written to any project doc. This sync records it from that chat. Dates below are the owner's local dates.
+
+### Changed since the earlier Dec 9 entries
+- **Perfboard (doc 03):** U6 and C11 each moved one hole (nets not re-traced); the owner's board is lettered, so every perfboard sheet (11, 12, 13) and the checklist now use column-row letters (columns a–z, aa–ae and rows a–z read from the back; the front view is mirrored), on all four edges; sheet 13 back view; the checklist opens on the back view and gained zoom and pan.
+- **IR headers (doc 03):** five emitter headers E1–E5 and five receiver headers B1–B4/BE, hole by hole, wire colors per the guide, advice to use all five beams and that wires can be soldered straight into the holes.
+- **Capacitors (doc 03 §3, doc 04, doc 06 §4f, doc 08):** all four coils share one bank; a printable holder was designed (`cad/cap_holder_10.stl`, `cap_holder_20.stl`, generator script; CAD only); the owner has 20 caps and the arithmetic for 20 in parallel was worked out (27 J at 24 V, 3.8 s to charge from empty, 16 min bleed by the 5RC figure) along with the hazard of joining an empty bank to a charged one. Not adopted; the simulator has not been re-run for 20 caps.
+- **Op amp question (doc 09 §B):** the design has no true op amp and the Nano has none; the owner needs one for the class and the LM393 is already soldered. An LM358 buffer on the A0 divider was proposed, not decided.
+- A chat reply on Dec 8 gave wrong letters for U6 and C11; the diagrams were right. Correct holes: U6 REF/A/K at j-i, i-i, h-i; C11 at l-k and j-k.
+
+### Built / printed so far
+No change since the earlier Dec 9 entries. Launcher electronics are not built (the owner has soldered the LM393; nothing else is recorded), no coil has been wound or tested, no firmware, and the capacitor holder has not been printed.
+
+### Open issues (see doc 09)
+1. Op amp requirement: ask the instructor what counts; if a true op amp is needed, decide on the LM358 buffer (doc 09 §B).
+2. Wire 10 or 20 capacitors; if 20, re-run the simulator and decide how the second bank charges (doc 03 §3).
+3. Re-trace the perfboard nets near U6 and C11 before soldering; verify the TL431 and IRF9540N pinouts against the real parts.
+4. Everything in the earlier Dec 9 entries (tube v3, winder, IRF9540N, firmware) is unchanged.
+
+### Next steps
+1. Check the capacitor can size and lead spacing, then print one holder to test the fit.
+2. Look at the IR modules' wire ends to choose between pin headers and soldering directly.
+3. Continue the earlier Dec 9 lists.
+
+Not compared in this entry: README key numbers still match `coil_launcher_design_summary.md`. The perfboard layout was checked by script only.
+
 ## 2026-12-09 (third sync: tube and spindle work from Nov 24-27)
 
 **Why this entry exists:** the earlier Dec 9 syncs covered the winder, BOM and open-issue backlog and the winder bench results but missed the Nov 24-27 tube chat, so the repo still listed the tube joint as undecided. This entry brings it up to date. Sources: that chat and the project docs; nothing was measured or printed by Claude.
