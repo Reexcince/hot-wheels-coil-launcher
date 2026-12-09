@@ -6,7 +6,7 @@ A toy car with neodymium magnets rolls down a 3D-printed spiral track. At the bo
 
 The required op amp / linear IC content is the **capacitor-bank charge controller**: an LM393 comparator with hysteresis and a TL431 2.5 V reference turns the LM317 constant-current chargers off when the bank reaches an adjustable set point. The bank voltage sets how hard the car is thrown, so this analog loop is what makes the car land on the tray.
 
-> **Status (Nov 24, 2026):** Design is complete on paper and in CAD. Most of the track has been printed; the redesigned tube, `spiral_18` reprint, tube saddle, PVC supports and `spiral_02` / `tray_neck_half` are in CAD only (plates 6–9, not printed). Electronics are not built yet (the wiring diagram now includes a breadboard split and a perfboard plan), firmware is not written yet, and no coil has been wound or tested. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
+> **Status (Dec 9, 2026):** Design is complete on paper and in CAD. Most of the track has been printed; the redesigned tube, `spiral_18` reprint, tube saddle, PVC supports and `spiral_02` / `tray_neck_half` are in CAD only (plates 6–9, not printed). Electronics are not built yet (the wiring diagram now includes a breadboard split and a perfboard plan), firmware is not written yet, and no coil has been wound or tested. An automatic coil winder is designed ([docs/11](docs/11-coil-winder.md)) but not yet printed or powered on. After the plate 6 print, the tube_A/tube_B joint is loose and the tube_A latch arms broke, so the tube joint is being redesigned. Every performance number in this repo is a **model estimate** (force estimate good to about 2–3×) until bench tests replace it. See [docs/09-open-issues.md](docs/09-open-issues.md).
 
 ---
 
@@ -46,6 +46,8 @@ Gravity does most of the work: the car starts about 450 mm above the bottom of t
 | [docs/09-open-issues.md](docs/09-open-issues.md) | Open issues, unverified assumptions, known conflicts between documents, and next steps |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Dated progress log: what changed each day, what is built, open issues, next steps |
 | [docs/10-glossary.md](docs/10-glossary.md) | Terms and abbreviations for readers new to the project |
+| [docs/11-coil-winder.md](docs/11-coil-winder.md) | Automatic coil winder (Nano, 2 steppers, lead screw): design, settings, parts, status |
+| [winder/](winder/) | `coil_winder.ino` and `motor_test.ino` for the winder |
 
 ## Key numbers (all estimates unless marked)
 

@@ -65,6 +65,22 @@ Also confirm on arrival: the diode kit has at least 4 × 1N5408; the magnet asso
 | ~404 ft | — | 22 AWG enamelled magnet wire (505 ft spool) | On hand |
 | 3 | — | N52 neodymium discs, 8 mm × 5 mm | Magnet assortment (confirm size) |
 
+## Coil winder (optional; see [doc 11](11-coil-winder.md))
+
+Source: `coil_winder_bom.md` and `coil_winder_build.md`, updated Dec 2, 2026. Estimated cost for the bought and ordered parts: about $33–45.
+
+| Qty | Part | Status |
+|---|---|---|
+| 1 | **T8 lead screw, 8 mm lead (4 starts), 150 mm, with brass flange nut** | **Ordered, not arrived** (Dec 2 note). The sketch uses `LEAD_MM = 8.0`. Check that the 4 flange holes are on a 16 mm circle (assumed). |
+| 2 | NEMA17 pancake stepper, 1.0 A, 13 N·cm, 5 mm D-shaft | Bought |
+| 1 | A4988 3-pack with heatsinks (sense resistors R100, Vref 0.64 V) | Bought |
+| 1 | Coupler 5 mm to 8 mm, 20 × 25 mm (2-pack) | Bought |
+| 1 | 8 mm × 150 mm rods (2-pack); LM8UU bearings (10-pack) | Bought |
+| 16 | M3 steel nuts | Ordered Nov 25 (count them) |
+| 1 | Pushbutton | Still to find (may be in the kits) |
+
+**Conflict resolved Dec 9:** `coil_winder_bom.md` (marked updated Dec 2) still lists a Tr8x2 lead screw (2 mm lead, 1 start) under "Still to buy", while the build packet and sketch use the 8 mm lead T8 as ordered. This repo follows the build packet and sketch; the project BOM file has not been corrected. Confirm which screw was actually ordered. Tr8x2 would need `LEAD_MM = 2.0` (and a different `BACKLASH_STEPS`).
+
 ## Wiring and build supplies
 
 - 16 AWG silicone wire (bank bus and coil loops); 24 AWG stranded hookup wire (everything else).

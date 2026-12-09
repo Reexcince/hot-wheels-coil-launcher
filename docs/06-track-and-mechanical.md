@@ -104,9 +104,21 @@ Replaces the old butt-jointed tube_A / tube_B and the old `spiral_18`. Source: p
 - **Wooden base:** about **1340 × 490 mm** (53 × 19.3 in), from CAD extents of the track, supports and tube plus 25 mm margin on every side. An estimate, not checked against the real layout. A 4 × 2 ft sheet is too short; plan on about 5 ft × 20 in. It does not include space for electronics, coils or the capacitor bank.
 - **Screws:** #6 × ½ in pan-head self-tapping for the PVC feet and caps (about 34) plus 2 for the tube strap, about **36 total**; buy a few spares. Board screws for the feet and saddle are the owner's choice (the holes are #6 clearance, 4.2 mm, counterbored).
 
+### 4c. Problems found after printing plate 6 (Nov 21; from the Nov 24 tube handoff)
+
+Plate 6 was printed Nov 21 and showed three problems with the §4a tube design:
+
+1. The `tube_A` / `tube_B` snap-tongue joint is **loose and wobbly**. Redesign needed.
+2. The `tube_A` track-end male latch arms **broke off when the supports were removed**. Plan: make them stronger, change the print orientation, and use a support gap of 0.3 mm or more.
+3. The change from U-channel to round tube is **abrupt**. Plan: add a 60–80 mm taper so the car does not hit the edges.
+
+Decisions so far: tube stays round, 44 mm OD / 40 mm ID. The owner is modelling a C7 Corvette car to fit. Rejected joints: printed M3 thread screws and a bayonet ring. Joint options still open: hose-clamp V-band flange, four printed M6 bolts and nuts (flange about 76 mm OD), coarse union nut, heat-set M3 inserts; alignment lip about 2 mm with a 0.2 mm gap. `spiral_18` (plate 9) is on hold until the latch arms are final; `spiral_02` and `sp2_cap1` are cleared to print. The tube saddle and strap move about 15 mm if the flange grows. Printing: Bambu H2D, PETG, 4 walls, 7 % infill, no glue, about 30 disassemblies, minimal supports.
+
+Print status caveat: the Nov 24 doc 06 and progress log list the old `tube_A` as printed and superseded; the tube handoff implies plate 6 was printed as a whole. The project notes do not say which plate 6 parts were printed, so check the printed parts against the plate list.
+
 ## 5. Coil-winding jig ("spool with detachable drill adapter")
 
-Winds each coil directly onto the printed launch tube while a cordless drill spins the tube.
+Winds each coil directly onto the printed launch tube while a cordless drill spins the tube. An automatic winder (Nano + 2 steppers) was designed later; see [doc 11](11-coil-winder.md).
 
 | Part | Description |
 |---|---|
