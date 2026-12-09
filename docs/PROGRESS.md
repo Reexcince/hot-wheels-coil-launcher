@@ -23,6 +23,28 @@ Dated entries, newest first. Each entry records only what the project notes and 
 1. Get a working second A4988 (borrow, buy locally or order), set Vref (about 0.5 V), run `motor_test_serial.ino` option 3.
 2. Move ENABLE from GND to D8 and run `coil_winder.ino` as a dry run without wire.
 3. Fix `claude/coil_winder_bom.md` (it still lists a Tr8x2 lead screw under "Still to buy").
+## 2026-12-09 (third sync, from the Nov 24 – 30 build chat)
+
+**Why this entry exists:** the earlier syncs today (commits 2b8fa9c and 90121a6) recorded the tube problems, the winder, the BOM and the winder bench results, but not the work from the build chat of Nov 24 – 30. No project doc changed after them; these items come from the chat. Details are in doc 06 §4d, doc 05 §9 and doc 09 items A.7–A.8.
+
+### Changed since the evening sync
+- **Build guide** (a Claude Doc with part pictures, 9 steps) written for the track, PVC supports and board; it leaves out the tube parts. Pipe stock (four pieces, about 240 in) and a cut plan, foot positions on the board in mm and inches, which printed parts are interchangeable, which piece each clip cap goes on (spiral rows derived, unverified), and the height of the first clip on the sp1 stack are in doc 06 §4d.
+- **Measured travel time** from the funnel to the tube: 4.5 s (car centered) and 5.3 s (car rubbing the funnel wall), on bare PETG, no padding yet (doc 05 §9). The muzzle-speed numbers derived from these (about 1.5–1.8 m/s) are model estimates.
+- **Tube dimensions** compiled from the CAD (doc 06 §4d); `spiral_18` STEP files and a private 3D viewer provided; `plate_9a_print_now.3mf` holds the two parts that do not depend on the tube (`spiral_02`, `sp2_cap1`).
+- Print settings recorded: PETG, 4 walls, 7 % infill; filament estimate about 0.9 kg for plates 6–9 (guess).
+
+### Built / printed so far
+No change from the earlier Dec 9 entries: plates 2–4, `tray_wide_half` and plate 6 are printed; no record of plates 7–9 being printed; nothing built on the electronics side.
+
+### Open issues
+New: funnel wall friction and padding (A.7), and the unverified build-guide items (A.8). The tube joint, latch arms and transition (A.3) are still open.
+
+### Next steps
+1. Retime the car after any padding or wall smoothing.
+2. Print `plate_9a_print_now.3mf` and plates 7–8 (test one foot fit first); decide the tube joint.
+3. Follow the build guide on the first stack as a dry run.
+
+Not compared in this entry: README key numbers (unchanged from the earlier syncs today). `track_v2.step` was not opened.
 
 ## 2026-12-09
 

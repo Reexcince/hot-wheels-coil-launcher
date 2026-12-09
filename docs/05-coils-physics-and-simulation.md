@@ -120,3 +120,17 @@ The owner asked how to store 100 J and release it in 1 ms. That is 100 kW averag
 | 16 AWG wire | ~13 mΩ/m | Keep loops ≤ 30 cm |
 | LM317 | 1.5 A, 40 V across it | 0.15 A each; ≤ 30 V across |
 | Caps | 35 V | ≤ 27.5 V |
+
+## 9. Measured travel time on the printed track (Nov 24, 2026)
+
+The owner timed the car from rest at the highest edge of the funnel to the launch tube, on bare printed PETG with no padding on the funnel yet. What exactly was timed (finished track or part of it) was not confirmed.
+
+| Run | Time | Notes |
+|---|---|---|
+| Slowest | 5.3 s | car rubbed against the funnel side wall |
+| Fastest | 4.5 s | car centered, walls not touched |
+
+- *Estimate (Nov 24, hand calculation, not a simulation):* about 4 s (range 3–6 s), assuming the same fraction of gravity is lost everywhere and the sim's 1.9 m/s coils-off muzzle speed. About 3.3 s of that is the 5° return path (about 1.67 m) and about 0.8 s the spiral (about 1.19 m).
+- *Refit to the measurements (estimate):* about 1.8 m/s at the tube for 4.5 s and about 1.5 m/s for 5.3 s, in line with the 25–40 % loss range in §5. The coils must add the rest of the roughly 2.95 m/s needed, and the landing window is about ±2 % of speed.
+- Wall rubbing in the funnel costs about 0.8 s (18 %). Padding may slow the car further (soft linings add rolling resistance); pad only the landing spot, keep it thin and firm, and retime after adding any padding (suggestion, untested).
+

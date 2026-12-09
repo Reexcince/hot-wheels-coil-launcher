@@ -10,6 +10,8 @@ Status as of **Nov 20, 2026**, with items marked *Dec 9* added from the Nov 24 �
 4. **Coil stand** not designed (the tube saddle and strap exist in CAD; see doc 06 §4a).
 5. **Firmware** not written (spec in doc 07).
 6. **Coil winder** (*Dec 9*; [doc 11](11-coil-winder.md)): no record that anything mechanical is printed. Spindle motor turns; the traverse motor works with the module now in its slot, and the module that first failed (plastic around MS1-MS3 melted with an iron) is suspect and unreplaced (doc 11 bench log). `coil_winder.ino` has not been run on a real Nano. Verify the T8 nut hole spacing (16 mm circle assumed), LM8UU outside diameter (15 mm assumed), spool hole size, fit tolerances and A4988 Vref (0.64 V). Find 1 pushbutton if not in the kits.
+7. **Funnel friction and padding** (*Nov 24*; doc 05 §9): the bare-PETG funnel wall costs about 0.8 s when the car rubs it (5.3 s vs 4.5 s). Options: sand or wax the walls, a slightly steeper floor, or rely on the beams to measure entry speed. Padding is not added yet and could slow the car; retime after adding it. What the timed runs covered is not confirmed.
+8. **Build guide checks** (*Nov 24–30*; doc 06 §4d): the cap-to-spiral-piece mapping is derived and unverified; the visible difference of `sp1_cap1` from the other spiral caps is unknown; the old printed `spiral_18` as the bottom piece is unconfirmed; the assembly order is untried; foot positions are from CAD, not the real board.
 
 ## B. Instructor sign-off
 
