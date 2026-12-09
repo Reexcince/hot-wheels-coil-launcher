@@ -71,7 +71,7 @@ Source: `coil_winder_bom.md` and `coil_winder_build.md`, updated Dec 2, 2026. Es
 
 | Qty | Part | Status |
 |---|---|---|
-| 1 | **T8 lead screw, 8 mm lead (4 starts), 150 mm, with brass flange nut** | **Ordered, not arrived** (Dec 2 note). The sketch uses `LEAD_MM = 8.0`. Check that the 4 flange holes are on a 16 mm circle (assumed). |
+| 1 | **T8 lead screw, 8 mm lead (4 starts), 150 mm, with brass flange nut** | **Bought Dec 2** (the owner confirmed in chat that the 8 mm lead was the one bought), not arrived as of the Dec 2 note. The sketch uses `LEAD_MM = 8.0`. Check that the 4 flange holes are on a 16 mm circle (assumed). |
 | 2 | NEMA17 pancake stepper, 1.0 A, 13 N·cm, 5 mm D-shaft | Bought |
 | 1 | A4988 3-pack with heatsinks (sense resistors R100, Vref 0.64 V) | Bought |
 | 1 | Coupler 5 mm to 8 mm, 20 × 25 mm (2-pack) | Bought |
@@ -79,7 +79,9 @@ Source: `coil_winder_bom.md` and `coil_winder_build.md`, updated Dec 2, 2026. Es
 | 16 | M3 steel nuts | Ordered Nov 25 (count them) |
 | 1 | Pushbutton | Still to find (may be in the kits) |
 
-**Conflict resolved Dec 9:** `coil_winder_bom.md` (marked updated Dec 2) still lists a Tr8x2 lead screw (2 mm lead, 1 start) under "Still to buy", while the build packet and sketch use the 8 mm lead T8 as ordered. This repo follows the build packet and sketch; the project BOM file has not been corrected. Confirm which screw was actually ordered. Tr8x2 would need `LEAD_MM = 2.0` (and a different `BACKLASH_STEPS`).
+**Update Dec 9 (evening):** the owner said in chat on Dec 2 that the 8 mm lead T8 was the one bought, which settles the conflict below in favor of the build packet; `claude/coil_winder_bom.md` in the project still needs that line fixed. A replacement A4988 may also be needed (one module failed, see doc 11 bench log).
+
+\1 `coil_winder_bom.md` (marked updated Dec 2) still lists a Tr8x2 lead screw (2 mm lead, 1 start) under "Still to buy", while the build packet and sketch use the 8 mm lead T8 as ordered. This repo follows the build packet and sketch; the project BOM file has not been corrected. Confirm which screw was actually ordered. Tr8x2 would need `LEAD_MM = 2.0` (and a different `BACKLASH_STEPS`).
 
 ## Wiring and build supplies
 

@@ -9,7 +9,7 @@ Status as of **Nov 20, 2026**, with items marked *Dec 9* added from the Nov 24 �
 3. **Tube ↔ spiral latch.** Redesigned in CAD on Nov 20 (doc 06 §4a): `spiral_18` reprint with latch sockets, tube_A latched to it, tube_B snap collar over tube_A. *Dec 9:* after plate 6 was printed (Nov 21) the tube_A/tube_B snap-tongue joint was loose, the tube_A latch arms broke during support removal, and the U-channel to round tube change is abrupt (doc 06 §4c). To do: redesign the joint (V-band flange, printed M6 bolts, union nut or heat-set M3 inserts), strengthen the latch arms (orientation, support gap 0.3 mm or more), add a 60–80 mm taper. `spiral_18` (plate 9) is on hold until the arms are final. Coil spacing along the barrel is still not fixed.
 4. **Coil stand** not designed (the tube saddle and strap exist in CAD; see doc 06 §4a).
 5. **Firmware** not written (spec in doc 07).
-6. **Coil winder** (*Dec 9*; [doc 11](11-coil-winder.md)): nothing printed or powered on; the sketch has not been run on a real Nano and there is no record `motor_test.ino` has been run. Verify the T8 nut hole spacing (16 mm circle assumed), LM8UU outside diameter (15 mm assumed), spool hole size, fit tolerances and A4988 Vref (0.64 V). Find 1 pushbutton if not in the kits.
+6. **Coil winder** (*Dec 9*; [doc 11](11-coil-winder.md)): no record that anything mechanical is printed. Spindle motor turns; the traverse motor works with the module now in its slot, and the module that first failed (plastic around MS1-MS3 melted with an iron) is suspect and unreplaced (doc 11 bench log). `coil_winder.ino` has not been run on a real Nano. Verify the T8 nut hole spacing (16 mm circle assumed), LM8UU outside diameter (15 mm assumed), spool hole size, fit tolerances and A4988 Vref (0.64 V). Find 1 pushbutton if not in the kits.
 
 ## B. Instructor sign-off
 
@@ -24,7 +24,8 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 5. **20 A fuse in a 5×20 mm holder:** check the holder's current rating.
 6. **Nano header order:** earlier diagram sheets drew the right-hand header column backwards (VIN at the USB end). Corrected Nov 22 (doc 03); verify against the labels on the owner's actual Nano.
 7. **Spreadsheets** (`_mcu_v2`, Amazon order) are out of date relative to the 4-coil design.
-8. **Winder lead screw** (*Dec 9*): `coil_winder_bom.md` (marked updated Dec 2) lists a Tr8x2 (2 mm lead) under "Still to buy", while the build packet and sketch use the 8 mm lead T8, listed as ordered. This repo follows the build packet; confirm what was ordered (doc 04).
+8. **Winder lead screw** (*Dec 9*): `coil_winder_bom.md` (marked updated Dec 2) lists a Tr8x2 (2 mm lead) under "Still to buy", while the build packet and sketch use the 8 mm lead T8, listed as ordered. Resolved in the repo Dec 9 evening: the owner said in chat (Dec 2) that the 8 mm lead was the one bought. The project BOM file still needs fixing.
+9. **Traverse driver module** (*Dec 9 evening*): the module that failed in the traverse position needs retesting in the spindle position or replacing; the owner's deadline for the winder was Thursday Dec 10 and the fallback is hand-guiding the wire while the spindle turns (doc 11).
 
 ## D. Unverified assumptions
 
@@ -55,4 +56,4 @@ The op amp / linear IC requirement is met by the **LM393 comparator + TL431 refe
 8. Measure coils-off speed and coil force; update the simulator; set the trip point.
 9. Update the spreadsheets to the final design.
 10. Get instructor sign-off on the comparator loop.
-11. *Dec 9:* decide the tube joint and revise the parts; set the A4988 Vref and run `motor_test.ino`; measure the T8 nut when it arrives, then print and test-fit the winder carriage before the other winder parts.
+11. *Dec 9:* decide the tube joint and revise the parts; get a working second A4988 (or borrow one), set Vref and run `winder/motor_test_serial.ino` option 3; measure the T8 nut when it arrives, then print and test-fit the winder carriage before the other winder parts.

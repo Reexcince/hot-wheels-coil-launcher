@@ -2,6 +2,28 @@
 
 Dated entries, newest first. Each entry records only what the project notes and chats support. Performance numbers remain model estimates until bench tests replace them.
 
+## 2026-12-09 (second sync, evening)
+
+**Why this entry exists:** the earlier Dec 9 sync (commit 2b8fa9c) was written from the project docs, which were last modified Dec 3. This chat (Dec 2 to Dec 8) contains winder bench results and a wiring revision that were not in any doc. Everything below comes from the owner's reports in chat; measurements are the owner's meter readings.
+
+### Changed since the earlier Dec 9 entry
+- **Winder bench progress** (doc 11, Bench log): spindle motor turns from the Nano. Traverse motor and its wiring work with the module now in the traverse position; the module that failed there (plastic melted around MS1-MS3 with a soldering iron, EN to MS1 read 5 V, so no bridge) is suspect and not yet retested in the other slot. No spare driver on hand; replacement not confirmed.
+- **Lead screw conflict closed in the repo:** the owner said on Dec 2 that the 8 mm lead (4-start) T8 was the one bought (docs 04, 09).
+- **New sketch** [`winder/motor_test_serial.ino`](../winder/motor_test_serial.ino): send 1, 2 or 3 over Serial (9600 baud) to run the spindle, traverse or both. The owner ran it on a real Nano on Dec 8. Upload needed Tools > Processor > ATmega328P (Old Bootloader).
+- **Production wiring checklist** (doc 11): 73-wire layout with ENABLE on D8, RESET/SLEEP/MS1-3 to 5 V, direct grounds and VMOT caps. The layout is a drawing, not a record of the physical build.
+
+### Built / printed so far
+- Unchanged for the track and tube (see the earlier entry). Winder: electronics partly bench-tested as above; no record of mechanical parts printed; `coil_winder.ino` not yet run on the Nano; no coil wound.
+
+### Open issues (see doc 09)
+1. Traverse driver module: retest in the spindle slot or replace; the winder deadline the owner gave was Thursday Dec 10, with hand-guiding the wire as the fallback.
+2. Everything in the Dec 9 list still stands (tube joint, latch arms, `spiral_18`, T8 nut and bearing checks, IRF9540N, firmware).
+
+### Next steps
+1. Get a working second A4988 (borrow, buy locally or order), set Vref (about 0.5 V), run `motor_test_serial.ino` option 3.
+2. Move ENABLE from GND to D8 and run `coil_winder.ino` as a dry run without wire.
+3. Fix `claude/coil_winder_bom.md` (it still lists a Tr8x2 lead screw under "Still to buy").
+
 ## 2026-12-09
 
 **Why this entry is manual:** the scheduled daily runs on Dec 2, 3, 4, 5 and 7 could not access this repository (it was not enabled for the session, a scheduled run cannot attach repos, and on Dec 4, 5 and 7 the GitHub token was reported invalid). The repo was attached with push access in an interactive chat and the backlog was synced here. This entry covers Nov 24 to Dec 9. Project docs were last modified Dec 3 (`motor_test.ino`); the Dec 4, 5 and 7 checks found no further progress.
